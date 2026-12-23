@@ -24,8 +24,6 @@
     <nav aria-label="Sections">
       <a href="#about">About</a>
       <a href="#work">Work</a>
-      <a href="project-vision.html">Vision</a>
-      <a href="project-monitoring.html">Monitoring</a>
       <a href="#process">Process</a>
       <a href="#stack">Stack</a>
     </nav>
@@ -39,9 +37,9 @@
         <p class="eyebrow"><i></i>Industrial AI · Python · Product engineering</p>
         <h1>I build factory software that people <em>actually use</em> on the line.</h1>
         <p class="lead">
-          I design and develop end-to-end tools for manufacturing: from camera rigs and YOLO models
-          to desktop dashboards and reports a manager can read in thirty seconds.
-          This portfolio walks through two systems: <strong>how I framed the problem, the design
+          I design and develop end-to-end engineering tools: from camera rigs and YOLO models
+          to desktop dashboards, FEA-driven part optimization and robotic mechanisms.
+          This portfolio walks through four projects: <strong>how I framed the problem, the design
           decisions I made, the architecture behind them, and what I learned.</strong>
         </p>
         <div class="hero-actions">
@@ -64,8 +62,8 @@
 
     <!-- ============ STATS ============ -->
     <section class="stats reveal" aria-label="Portfolio at a glance">
-      <div><strong>2</strong><span>end-to-end systems,<br />research to release</span></div>
-      <div><strong>2</strong><span>interfaces per product:<br />desktop GUI + CLI/automation</span></div>
+      <div><strong>4</strong><span>projects across software,<br />AI, simulation &amp; hardware</span></div>
+      <div><strong>−48%</strong><span>robot-arm part mass via<br />topology optimization</span></div>
       <div><strong>89 pcs / 23 s</strong><span>panel pieces inspected<br />in one demo run</span></div>
       <div><strong>10</strong><span>dashboard panels, one<br />question per panel</span></div>
       <div><strong>5</strong><span>export formats:<br />CSV · XLSX · HTML · PDF · JSON</span></div>
@@ -93,8 +91,8 @@
     <!-- ============ WORK OVERVIEW ============ -->
     <section class="section" id="work">
       <div class="section-head reveal">
-        <div><p class="eyebrow"><i></i>Selected work</p><h2>Two projects, each with its own in-depth case study.</h2></div>
-        <p>Each page has the case study (context → users → design decisions → architecture → deep-dive → interface → challenges → reflection), followed by the full feature reference, demo reports and documentation.</p>
+        <div><p class="eyebrow"><i></i>Selected work</p><h2>Four projects, each with its own in-depth case study.</h2></div>
+        <p>Each page follows the same arc: context → design decisions → architecture → technical deep-dive → interface → results → challenges → reflection.</p>
       </div>
       <div class="work-cards">
         <a class="work-card reveal" href="project-vision.html">
@@ -116,6 +114,27 @@
             <p>A PySide6 desktop system that merges schedules, route history, operator activity, tests and cost into one live view, with alerts and manager-ready reports.</p>
             <ul class="chips"><li>PySide6</li><li>Matplotlib</li><li>OpenPyXL</li><li>Alerts</li><li>HTML reports</li></ul>
             <p class="best"><b>Best for</b> line-wide visibility: work-order tracking, station status, operator activity, alerts, cost follow-up and management reporting.</p>
+            <span class="card-cta">Read the case study →</span>
+          </div>
+        </a>
+        <a class="work-card reveal" href="project-topoforge.html">
+          <img src="assets/topoforge/ui-optimized.jpg" alt="TopoForge 3D viewer showing the optimized robot-arm part" loading="lazy" style="object-position:center 30%" />
+          <div>
+            <span class="tag">Case study 03 · Simulation &amp; mechanical</span>
+            <h3>TopoForge</h3>
+            <p>An STL topology optimizer written from scratch in Python: SIMP, multi-load-case FEA, print-ready reconstruction, a 3D web UI and a local-LLM setup assistant.</p>
+            <ul class="chips"><li>NumPy / SciPy</li><li>FEA</li><li>PyAMG</li><li>three.js</li><li>Ollama</li></ul>
+            <p class="best"><b>Result</b> Robot-arm upper arm 198 g → 103 g (−48%), with a worst-case safety factor of 11.5.</p>
+            <span class="card-cta">Read the case study →</span>
+          </div>
+        </a>
+        <a class="work-card reveal" href="project-bionic-tail.html">
+          <img src="assets/bionic-tail/s-curve.jpg" alt="Render of the 16-link cable-driven tail in an S-curve" loading="lazy" />
+          <div>
+            <span class="tag">Case study 04 · Robotics &amp; mechatronics</span>
+            <h3>Bionic Tail</h3>
+            <p>A 40 cm, 16-link animatronic tail worn on the forearm. Four servos pull antagonistic Dyneema tendons, run by a custom ESP32-S3 PCB with a phone control page over Wi-Fi.</p>
+            <ul class="chips"><li>ESP32-S3</li><li>KiCad PCB</li><li>STS3215 servos</li><li>Blender</li><li>Cable drive</li></ul>
             <span class="card-cta">Read the case study →</span>
           </div>
         </a>
@@ -147,8 +166,9 @@
         <article><h3>AI &amp; vision</h3><ul class="chips"><li>YOLO</li><li>YOLO-OBB</li><li>OpenCV</li><li>OCR</li><li>Dataset tooling</li></ul><p>Labeling, training, golden comparison, IoU matching.</p></article>
         <article><h3>Desktop &amp; UI</h3><ul class="chips"><li>PySide6 / Qt</li><li>Matplotlib</li><li>Dashboard design</li></ul><p>Dense operational UIs, annotation tools, information architecture.</p></article>
         <article><h3>Data &amp; reporting</h3><ul class="chips"><li>OpenPyXL</li><li>CSV / Excel</li><li>HTML reports</li><li>PDF</li><li>JSON</li></ul><p>Ingest, normalize, analyze, export for each audience.</p></article>
-        <article><h3>Automation</h3><ul class="chips"><li>Discord bots</li><li>Gmail API</li><li>Google Drive</li><li>Exit codes / watch mode</li></ul><p>Alerts, report delivery, MES/scheduler integration.</p></article>
-        <article><h3>Hardware</h3><ul class="chips"><li>Industrial USB camera</li><li>Fixtures</li><li>Lighting</li></ul><p>Capture-rig design for repeatable inspection images.</p></article>
+        <article><h3>Automation</h3><ul class="chips"><li>Discord bots</li><li>Gmail API</li><li>Google Drive</li><li>Exit codes / watch mode</li><li>Local LLM (Ollama)</li></ul><p>Alerts, report delivery, MES/scheduler integration, LLM tool loops with validation.</p></article>
+        <article><h3>Hardware</h3><ul class="chips"><li>Industrial USB camera</li><li>Fixtures</li><li>Lighting</li><li>3D printing (PETG)</li><li>Servos</li></ul><p>Capture rigs, printed robot parts and mechanisms.</p></article>
+        <article><h3>Simulation &amp; 3D</h3><ul class="chips"><li>FEA</li><li>Topology optimization</li><li>NumPy / SciPy</li><li>PyAMG</li><li>trimesh</li><li>three.js</li></ul><p>Custom solvers, mesh processing, 3D web viewers.</p></article>
       </div>
     </section>
 

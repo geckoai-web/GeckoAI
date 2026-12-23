@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bionic Tail — GeckoAI Portfolio</title>
+  <meta name="description" content="Case study: a bionic tail — mechanism, electronics and control." />
+  <meta name="theme-color" content="#07110f" />
+  <link rel="icon" href="assets/app-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="index.html" aria-label="Portfolio home">
+      <img src="assets/app-logo.png" alt="" />
+      <span><strong>GeckoAI</strong><small>Engineering Portfolio</small></span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work" class="active">Projects</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#stack">Stack</a>
+    </nav>
+    <a class="btn btn-small" href="index.html#contact">Contact</a>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="crumb"><a href="index.html#work">← All projects</a><span>Case study 04 of 04</span></div>
+    <!-- Remaining placeholder (class="ph"): real build photo.
+         Replace each <div class="ph"> with <img src="assets/bionic-tail/..."> when the images are ready. -->
+    <article class="case case-light" id="bionic-tail">
+      <header class="case-head reveal">
+        <span class="case-no">04</span>
+        <div>
+          <p class="eyebrow"><i></i>Case study · Robotics, mechatronics &amp; embedded</p>
+          <h2>Bionic Cable-Driven Tail</h2>
+          <p class="case-sub">A 40 cm, 3D-printed, articulated animatronic tail worn on the forearm. Four serial-bus servos pull antagonistic tendon pairs, run by a custom ESP32-S3 board and controlled from a phone over Wi-Fi.</p>
+        </div>
+      </header>
+
+      <!-- Check the "Role" and "Team" values. -->
+      <dl class="facts reveal">
+        <div><dt>Role</dt><dd>Mechanism, drive housing, PCB, firmware, printing &amp; assembly</dd></div>
+        <div><dt>Team</dt><dd>Personal art project</dd></div>
+        <div><dt>Hardware</dt><dd>4× STS3215 servos · ESP32-S3 · PLA · Dyneema tendons</dd></div>
+        <div><dt>Timeline</dt><dd>Nov – Dec 2026</dd></div>
+      </dl>
+
+      <figure class="hero-figure video-figure reveal">
+        <video src="assets/bionic-tail/wag.mp4" poster="assets/bionic-tail/wag-poster.jpg" autoplay muted loop playsinline aria-label="Animation of the tail wagging"></video>
+        <figcaption>Blender motion study: the two independently steerable segments produce a whip-like wag.</figcaption>
+      </figure>
+
+      <div class="kpis reveal">
+        <div><strong>16 links</strong><span>in 2 steerable segments<br />(root + tip)</span></div>
+        <div><strong>4 pairs</strong><span>antagonistic tendons,<br />one pair per servo</span></div>
+        <div><strong>±22.5°</strong><span>per joint, enforced by<br />printed hard stops</span></div>
+        <div><strong>50 Hz</strong><span>control loop, 6 motion<br />modes from a phone</span></div>
+      </div>
+
+      <div class="tldr reveal">
+        <div><span>Problem</span><p>Make a long, lifelike tail that bends in two places and in two directions, is light enough to wear, has no exposed cable sheaths, and prints on a 180 mm bed.</p></div>
+        <div><span>Solution</span><p>Alternating pitch/yaw links driven by four tendon pairs from a forearm-worn servo housing. A custom ESP32-S3 + USB-C PD board serves a phone control page.</p></div>
+        <div><span>Outcome</span><p>Full CAD with collision-checked tendon routing, a working custom PCB (servo bus verified at 11.9 V), and firmware with 6 motion modes and tensioning tools. Physical tensioning and fit-testing are in progress.</p></div>
+      </div>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>1</span>Context &amp; constraints</div>
+        <div class="chapter-body">
+          <h3>A wearable art piece with engineering constraints.</h3>
+          <p>The goal was a tail that moves like a living thing: root and tip steer independently, so it can curl, sway or whip. Because it's worn, every design choice was shaped by four hard constraints:</p>
+          <div class="personas four">
+            <article><b>Wearable</b><p>The whole drive unit sits on the forearm, wrist to elbow, with no exposed cable sheaths.</p></article>
+            <article><b>Phone-only control</b><p>No physical controls are needed. The board hosts its own Wi-Fi control page.</p></article>
+            <article><b>180 mm print bed</b><p>Every part has to fit a Bambu A1 mini, which led to split housings and pre-oriented plates.</p></article>
+            <article><b>Art piece</b><p>Protections are kept minimal, with effort spent on motion quality and wearability.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>2</span>Mechanism design</div>
+        <div class="chapter-body">
+          <h3>Sixteen links, alternating hinges, roof-shaped stops.</h3>
+          <p>Each link is turned 90° about the tail axis relative to the previous one, giving alternating pitch and yaw hinges on steel pins. The end faces are "roof" shaped (11.25° per side), so neighbouring links meet face-to-face at <strong>±22.5°</strong>. The printed faces take the peak loads, not the tendons or pins.</p>
+          <figure class="hero-figure zoomable" style="margin-top:6px">
+            <img src="assets/bionic-tail/exploded-overview.jpg" alt="Exploded view of base and links 00 to 15 with pin sizes" loading="lazy" />
+            <figcaption><b>Exploded overview.</b> Base + Link_00–07 (root segment, Ø3 pins) and Link_08–15 (tip segment, Ø2 pins). The links taper toward the tip.</figcaption>
+          </figure>
+          <div class="gallery gallery-2">
+            <figure class="zoomable"><img src="assets/bionic-tail/link-features.jpg" alt="Annotated link features: roof end faces, tendon holes, pin lugs" loading="lazy" /><figcaption><b>Link features</b> 11.25° roof end faces, Ø1.6 mm A-tendon holes and Ø2.2 mm B-tendon/sheath holes, pin lugs and a central channel.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/bionic-tail/exploded-base-joint.jpg" alt="Exploded base joint with flange, pins and first links" loading="lazy" /><figcaption><b>Base joint</b> Ø64 flange; all 8 tendon holes sit at r = 17.8 mm. Steel pins H00/H01: Ø3 × 15.4 mm.</figcaption></figure>
+          </div>
+          <div class="impl">
+            <div><b>Two decoupled segments</b><p><b>A tendons</b> (root) end at Link_07. <b>B tendons</b> (tip) run on to Link_15, and the original design sleeves them in PTFE through the root segment so the two segments don't fight each other.</p></div>
+            <div><b>Tendon travel budget</b><p>By design estimate, a 90° segment bend needs about <b>24 mm</b> of tendon at the root and about <b>17 mm</b> at the tip. That sets the pulley radii: r = 11.5 mm root, r = 8 mm tip.</p></div>
+            <div><b>Tendon material</b><p>About 0.8 mm Dyneema/UHMWPE braid with crimp-sleeve terminations at the tail. It's strong and low-stretch, but it creeps, so the design needs a re-tensioning path.</p></div>
+            <div><b>Modelling</b><p>The tail is modelled and rigged in Blender, which also produced the motion studies used to check the range of motion before printing.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>3</span>Key decisions</div>
+        <div class="chapter-body">
+          <h3>Decisions and trade-offs</h3>
+          <div class="decisions">
+            <article><span class="d-no">D1</span><h4>Antagonistic pairs, low pre-tension</h4><p>Each servo pulls one side and releases the other through a double-groove pulley.</p><p class="why"><b>Why:</b> It removes backlash without the friction of high pre-tension.</p><p class="trade"><b>Trade-off:</b> Needs careful tensioning, and Dyneema creeps, so it has to be re-tightened over time.</p></article>
+            <article><span class="d-no">D2</span><h4>Drive unit on the forearm</h4><p>Servos and pulleys live in a strapped housing. The tail snaps directly onto it.</p><p class="why"><b>Why:</b> It's self-contained and wearable, with no external sheaths.</p><p class="trade"><b>Trade-off:</b> Tendons bend about 30° at the guide plates, and the housing height is set by the servo height.</p></article>
+            <article><span class="d-no">D3</span><h4>Snap-fit tail mount</h4><p>Four cantilever hooks and two anti-rotation pins replace M4 screws.</p><p class="why"><b>Why:</b> Attach and remove without tools, and the Base needs no changes.</p><p class="trade"><b>Trade-off:</b> Hooks need print supports, PLA hooks are brittle, and the fit is still untested.</p></article>
+            <article><span class="d-no">D4</span><h4>Horn-keyed pulleys with built-in winders</h4><p>Four printed pegs key each pulley to the servo's metal horn. Two spool + M3 winders per pulley set the tension.</p><p class="why"><b>Why:</b> A centre screw alone let the pulley slip, and the tail couldn't be pulled straight and tight by hand.</p><p class="trade"><b>Trade-off:</b> More parts, and the lid needs openings above the tip pulleys.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>4</span>Drive system</div>
+        <div class="chapter-body">
+          <h3>From a desk servo box to a forearm-worn housing.</h3>
+          <p>The first drive concept was a stationary servo box feeding eight PTFE sheaths to the tail. It was great for proving the tendon layout, but it wasn't wearable. Version 4 moves everything onto the forearm.</p>
+          <figure class="hero-figure video-figure" style="margin-top:6px">
+            <video src="assets/bionic-tail/sim-drive.mp4" poster="assets/bionic-tail/sim-drive-poster.jpg" autoplay muted loop playsinline aria-label="Simulation of servos driving the pulleys and tendons"></video>
+            <figcaption><b>Drive simulation (v1 concept).</b> Root pulleys (orange, r = 11.5 mm) and tip pulleys (blue, r = 8 mm) wind antagonistic tendon pairs through the sheath plate.</figcaption>
+          </figure>
+          <div class="gallery">
+            <figure class="zoomable"><img src="assets/bionic-tail/servo-box-top.jpg" alt="Servo box top view with servo IDs and pulley angle ranges" loading="lazy" /><figcaption><b>Servo map</b> IDs 1–4 with travel ranges and pulley radii. ID1/2 drive the root, ID3/4 the tip.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/bionic-tail/pulley.jpg" alt="Close-up of double-groove pulleys with tendon clamps" loading="lazy" /><figcaption><b>Double-groove pulleys</b> The upper groove takes the − side and the lower the + side, with clamp screws for tendon ends.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/bionic-tail/system-overview.jpg" alt="System overview: servo box, sheaths and tail" loading="lazy" /><figcaption><b>v1 system</b> A 4 × STS3215 box, 8 sheaths, the fixing plate and the tail.</figcaption></figure>
+          </div>
+          <figure class="hero-figure zoomable" style="margin-top:22px">
+            <img src="assets/bionic-tail/armdrive-v4.jpg" alt="Drive housing v4 renders: worn on forearm, lid off, exploded, side view" loading="lazy" />
+            <figcaption><b>Drive housing v4.</b> (1) Worn on the forearm, with the tail snapped onto the end. (2) Lid off: upright servos and two pulley levels. (3) Exploded: lid, body and saddle. (4) Side view: about 70 mm tall, with the curved saddle against the arm.</figcaption>
+          </figure>
+          <div class="ref-two" style="margin-top:18px">
+            <figure class="hero-figure zoomable" style="margin:0">
+              <img src="assets/bionic-tail/tendon-map.jpg" alt="Tendon map: guide plate holes F1 to F8 and Base hole clock positions" loading="lazy" />
+              <figcaption><b>Tendon map.</b> Guide-plate holes F1–F8 (left) and where each lands on the Base (right), colour-coded by pulley/servo.</figcaption>
+            </figure>
+            <div>
+              <p class="sub-h" style="margin-top:0 !important">Drive housing v4</p>
+              <ul class="ticks">
+                <li><b>Generated, not hand-drawn:</b> a Python CSG script builds the housing, and trimesh checks collisions against the <b>official STS3215 STEP model</b> (from the open-source SO-ARM100 project).</li>
+                <li><b>About 69 × 245 × 66 mm</b>, in two bolted halves with a split lid and a concave R70 saddle with Velcro straps.</li>
+                <li><b>Stacked pulley levels:</b> tip pulleys sit on a 10.5 mm taller hub, so root and tip tendons never cross.</li>
+                <li><b>CAD check results:</b> largest tendon bend 30.5°, minimum tendon gap 2.8 mm, no collisions between servos, pulleys, tendons and lid.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="gallery fit" style="margin-top:18px">
+            <figure class="zoomable"><img src="assets/bionic-tail/snap-mount.jpg" alt="Tail base snapping onto the housing with alignment pins and hooks" loading="lazy" /><figcaption><b>Snap-fit mount</b> Line up the two locating pins, push straight in, and the four hooks click over the Base flange.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/bionic-tail/housing-split.jpg" alt="Housing body split into two sections" loading="lazy" /><figcaption><b>Split for a 180 mm bed</b> The body is printed as a 172 mm front section and a 73 mm rear section, joined with 6 × M3.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/bionic-tail/winder.jpg" alt="Pulleys with built-in tendon winders and M3 lock screws" loading="lazy" /><figcaption><b>Built-in winders</b> The tendon runs through a Ø2.6 hole to a toothed winder. Turn it to tension, then lock it with an M3 × 10. The tip winders are reached through the lid.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>5</span>Electronics &amp; firmware</div>
+        <div class="chapter-body">
+          <h3>A custom ESP32-S3 board and a phone control page.</h3>
+          <p>I designed the "TailMini" PCB in KiCad, and JLCPCB fabricated and assembled it. One USB-C power bank powers everything.</p>
+          <div class="pipe-flow elec">
+            <div><span>①</span><b>USB-C power bank</b><small>CH224A PD trigger negotiates 12 V (measured 11.9 V on the bus)</small></div>
+            <div><span>②</span><b>ESP32-S3-WROOM-1</b><small>N16R8 module · Wi-Fi access point · 50 Hz loop</small></div>
+            <div><span>③</span><b>Half-duplex bus</b><small>74LVC1G125/126 buffers · servo ports J4 / J5</small></div>
+            <div><span>④</span><b>4 × STS3215</b><small>ID1/2 root L-R / U-D · ID3/4 tip L-R / U-D · telemetry back</small></div>
+            <div><span>⑤</span><b>Phone web UI</b><small>Touch pads, modes, sliders, setup tools</small></div>
+          </div>
+          <div class="ref-two" style="margin-top:18px">
+            <div>
+              <p class="sub-h" style="margin-top:0 !important">Firmware (Arduino-ESP32)</p>
+              <ul class="tags"><li>Manual (2 touch pads)</li><li>Wag</li><li>Sway (idle)</li><li>Curl</li><li>Alert</li><li>Joystick</li></ul>
+              <ul class="ticks" style="margin-top:14px">
+                <li>Adjustable amplitude, frequency, whip phase and lift, plus tip compensation.</li>
+                <li>Servo ID setup and per-servo direction reversal from the phone.</li>
+                <li>Jog mode with no angle limits, plus <b>set origin</b> saved to flash, for straightening and tensioning.</li>
+                <li>Auto-start on power-up, over-voltage cut-off at 13.6 V, servo travel capped at ±120° in normal modes.</li>
+                <li>Telemetry: position, temperature, load and voltage per servo, plus a supply-voltage sense input.</li>
+              </ul>
+            </div>
+            <div class="phone-shots">
+              <figure class="zoomable"><img src="assets/bionic-tail/phone-ui-top.jpg" alt="Phone control page: modes, two touch pads, motion sliders and servo telemetry" loading="lazy" /><figcaption>Modes, root/tip touch pads, motion sliders and live telemetry</figcaption></figure>
+              <figure class="zoomable"><img src="assets/bionic-tail/phone-ui-setup.jpg" alt="Phone setup panel: servo ID scan and change, limits, direction reversal, set centre" loading="lazy" /><figcaption>Setup: ID scan/change, limits, direction reversal, set centre</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>5b</span>PCB design</div>
+        <div class="chapter-body">
+          <h3>TailMini: a 56 × 40 mm controller board.</h3>
+          <p>A custom 2-layer board I designed in KiCad: about <strong>56 × 40 mm</strong>, 50 footprints and 4 mounting holes. It mounts in a printed tray under the servo seat of the forearm housing, and its two USB-C ports line up with windows at the wrist end. JLCPCB fabricated and SMT-assembled it from the BOM and CPL files I generated. I placed the order myself, including surface finish, part selection and placement review.</p>
+          <div class="ref-two">
+            <figure class="hero-figure zoomable" style="margin:0">
+              <img src="assets/bionic-tail/pcb-tailmini.jpg" alt="TailMini PCB layout: ESP32-S3 module, servo connectors, regulators, two USB-C ports" loading="lazy" />
+              <figcaption><b>TailMini layout.</b> Gold = top copper, blue = bottom, green = GND pour. ESP32-S3 antenna overhangs the board edge by 6 mm.</figcaption>
+            </figure>
+            <div>
+              <p class="sub-h" style="margin-top:0 !important">Design goals</p>
+              <ul class="ticks">
+                <li><b>One cable for power:</b> a USB-C PD power bank provides 12 V directly to the servos, with no separate supply.</li>
+                <li><b>Phone-only control:</b> no physical controls on the board. The ESP32-S3 hosts the control page.</li>
+                <li><b>Flash in place:</b> a second USB-C port goes to the ESP32-S3's native USB, so no adapter is needed.</li>
+                <li><b>Small enough to wear:</b> it fits inside the housing between the servos and the wrist.</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="hero-figure zoomable" style="margin-top:18px">
+            <img src="assets/bionic-tail/pcb-tray.jpg" alt="TailMini PCB in its printed tray under the servo seat" loading="lazy" />
+            <figcaption><b>Board tray.</b> The tray bolts under the servo seat. Holes in the bottom give access to BOOT/RESET and the LEDs, plus an exit for the servo cable.</figcaption>
+          </figure>
+
+          <p class="sub-h">Circuit blocks</p>
+          <div class="alert-table">
+            <table>
+              <thead><tr><th>Block</th><th>Parts</th><th>Function</th></tr></thead>
+              <tbody>
+                <tr><td>MCU</td><td>ESP32-S3-WROOM-1-N16R8 (U3)</td><td>Wi-Fi access point, web UI and servo control. Native USB for flashing. Reset (SW1) and boot (SW2) buttons, RC circuit on EN.</td></tr>
+                <tr><td>Power input</td><td>USB-C J1 + CH224A PD trigger (U6), 24 kΩ setting resistor</td><td>Asks a PD power bank for 12 V, which feeds the servos directly.</td></tr>
+                <tr><td>Logic power</td><td>K7805 DC-DC (U1, 12 → 5 V), AP2112K-3.3 LDO (U2)</td><td>3.3 V for the ESP32.</td></tr>
+                <tr><td>Power OR-ing</td><td>2 × SS14 Schottky diodes (D4, D5)</td><td>The 5 V rail can come from either the PD input or the ESP's USB-C port.</td></tr>
+                <tr><td>Programming USB</td><td>USB-C J3, 5.1 kΩ CC resistors</td><td>Flashing and serial console over native USB.</td></tr>
+                <tr><td>Servo bus</td><td>74LVC1G126 (U4, TX), 74LVC1G125 (U5, RX)</td><td>Half-duplex 1 Mbps TTL bus to the STS3215s. A direction pin (IO17) switches TX/RX. 10 kΩ pull-ups/pull-downs and a 100 Ω series resistor.</td></tr>
+                <tr><td>Servo ports</td><td>2 × Molex SPOX 3-pin vertical (J4, J5), in parallel</td><td>Daisy-chained STS3215 servos.</td></tr>
+                <tr><td>Sensing</td><td>100 k / 10 k divider on IO2</td><td>Measures servo supply voltage for the firmware's over-voltage cut-off.</td></tr>
+                <tr><td>Indicators</td><td>Power LED (D7), status LED (D6, IO48)</td><td>Status shown by blink pattern.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <figure class="hero-figure zoomable" style="margin-top:22px">
+            <img src="assets/bionic-tail/tailmini-schematic.jpg" alt="KiCad schematic of the TailMini board, blocks A to E" loading="lazy" />
+            <figcaption><b>TailMini schematic (KiCad, rev 2.0).</b> (A) USB-C PD input, servo power and voltage sense. (B) 5 V buck, the flashing USB-C port and the 3.3 V LDO. (C) ESP32-S3. (D) Half-duplex servo bus. (E) Mounting holes. Protection was left out on purpose for an art piece (no fuse, reverse-polarity protection or E-stop), so the PD source must offer 12 V. Click to zoom.</figcaption>
+          </figure>
+
+          <div class="callout" style="margin-top:22px">
+            <b>From TailController to TailMini.</b> I designed a larger "TailController" board first. It had a fused, FET-protected screw-terminal power input, a separate PD trigger module, a switch on IO14 to cut servo power, four servo ports, and inputs for two analog joysticks. Once I decided on phone-only control for a wearable piece, I cut it down to TailMini.
+          </div>
+
+          <p class="sub-h">Board bring-up</p>
+          <div class="alert-table">
+            <table>
+              <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+              <tbody>
+                <tr><td>CH224K out of stock at JLC</td><td>Supply shortage</td><td>Changed to CH224A (BOM v2).</td></tr>
+                <tr><td>Board kept resetting on first connect, so USB dropped</td><td>A blank ESP32 restarts in a loop</td><td>Hold BOOT while plugging in, then flash over native USB.</td></tr>
+                <tr><td>Servos did not respond</td><td>Servo connector footprint rotated 180°, putting the servo's GND wire on DATA</td><td>Swapped two wires in the board-side plug. Rev 2: rotate J4/J5.</td></tr>
+                <tr><td>Servos still did not respond</td><td><code>pinMode()</code> on the RX pin detached it from the UART under ESP32 Arduino core 3.x</td><td>Removed the call. All 4 servos detected (IDs 1–4).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="next"><b>Measured:</b> the servo supply reads 11.9 V from a USB-C PD power bank. Board cost, current draw and power-bank runtime haven't been measured yet.</p>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>6</span>Mechanical bring-up</div>
+        <div class="chapter-body">
+          <h3>What broke on the mechanical side, and how I fixed it.</h3>
+          <div class="challenges">
+            <div><b>Housing built on the wrong servo dimensions.</b><p>The output shaft is on the 45 × 25 mm face and the connector exits through the bottom. → A full v4 redesign from the official STS3215 STEP model, with cable exits, floor windows and new tendon routing.</p></div>
+            <div><b>Pulleys weren't coupled to the servos.</b><p>No torque key, and they floated 2.8 mm above the horn. → Added a spacer and four key pegs, plus a deep counterbore so the stock short horn screw still fits.</p></div>
+            <div><b>Couldn't get the tendons tight by hand.</b><p>→ Built-in winder spools on each pulley, plus a firmware jog mode with set-origin.</p></div>
+            <div><b>Parts too big for the printer.</b><p>The housing didn't fit the 180 mm bed of the A1 mini. → Split it into bolted halves with a split lid, and pre-oriented the print plates.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>7</span>Status &amp; reflection</div>
+        <div class="chapter-body">
+          <h3>Where it stands, and what I learned</h3>
+          <div class="gallery gallery-2">
+            <div class="ph"><span>Photo placeholder</span><b>Assembled tail worn on the forearm</b></div>
+            <figure class="hero-figure video-figure" style="margin:0"><video src="assets/bionic-tail/sim-overview.mp4" poster="assets/bionic-tail/sim-overview-poster.jpg" autoplay muted loop playsinline aria-label="Overview simulation of drive box and tail"></video><figcaption>System motion overview (simulation)</figcaption></figure>
+          </div>
+          <p class="next"><b>Measured so far:</b> servo bus 11.9 V. Firmware is 984,505 bytes (29% of flash). Design values: ±22.5° per joint, about 1.2 mm worst-case tendon slack. Weight, achieved range and battery life haven't been measured yet.</p>
+          <ul class="learn">
+            <li><b>Verify off-the-shelf parts against an official model first.</b> A wrong servo orientation cost a full housing redesign.</li>
+            <li><b>Check connector pin order against the real cable.</b> A reversed plug looks exactly like dead servos.</li>
+            <li><b>Framework versions change behaviour.</b> A harmless-looking <code>pinMode()</code> broke the UART on a new core.</li>
+          </ul>
+          <p class="next"><b>Next:</b> straighten and tension with jog mode, then set origin. Test-fit v4 with one servo before printing it all. Verify the snap-hook and peg fits. Re-tension after Dyneema creep. Decide whether to use PTFE sheaths for the B tendons. Rotate the servo connector in PCB rev 2.</p>
+        </div>
+      </section>
+    </article>
+
+    <a class="next-project reveal" href="project-vision.html">
+      <span class="eyebrow"><i></i>Next project</span>
+      <span class="np-row"><b>01</b><span><strong>GeckoAI Vision</strong><small>Industrial computer vision · YOLO · golden comparison</small></span><em>→</em></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p>GeckoAI · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>

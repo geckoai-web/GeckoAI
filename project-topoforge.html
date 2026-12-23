@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TopoForge — GeckoAI Portfolio</title>
+  <meta name="description" content="Case study: an STL topology optimizer written from scratch in Python — SIMP, multi-load FEA, web UI and local-LLM setup assistant." />
+  <meta name="theme-color" content="#07110f" />
+  <link rel="icon" href="assets/app-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="index.html" aria-label="Portfolio home">
+      <img src="assets/app-logo.png" alt="" />
+      <span><strong>GeckoAI</strong><small>Engineering Portfolio</small></span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work" class="active">Projects</a>
+      <a href="index.html#process">Process</a>
+      <a href="index.html#stack">Stack</a>
+    </nav>
+    <a class="btn btn-small" href="index.html#contact">Contact</a>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="crumb"><a href="index.html#work">← All projects</a><span>Case study 03 of 04</span></div>
+
+    <article class="case" id="topoforge">
+      <header class="case-head reveal">
+        <span class="case-no">03</span>
+        <div>
+          <p class="eyebrow"><i></i>Case study · Simulation &amp; mechanical design tooling</p>
+          <h2>TopoForge</h2>
+          <p class="case-sub">An STL topology optimizer written from scratch in Python. Feed it any 3D-printable part, and it returns a lighter part that keeps only the load paths, along with an FEA report showing it is still safe.</p>
+        </div>
+      </header>
+
+      <!-- Edit the "Role" and "Team" values to describe your exact contribution. -->
+      <dl class="facts reveal">
+        <div><dt>Role</dt><dd>Algorithm, FEA solver, web UI, AI assistant</dd></div>
+        <div><dt>Team</dt><dd>Personal project</dd></div>
+        <div><dt>Platform</dt><dd>Python CLI + local web UI (three.js) + local LLM</dd></div>
+        <div><dt>Applied to</dt><dd>3D-printed robot arm (PETG, STS3215 servos)</dd></div>
+      </dl>
+
+      <figure class="hero-figure reveal zoomable">
+        <img src="assets/topoforge/p05-compare.jpg" alt="Upper arm part before (grey) and after (blue) topology optimization, three views" loading="lazy" />
+        <figcaption>Robot arm upper arm P05: original (grey) vs optimized (blue). 156 cm³ → 81 cm³, 198 g → 103 g.</figcaption>
+      </figure>
+
+      <div class="kpis reveal">
+        <div><strong>−48%</strong><span>upper-arm mass<br />198 g → 103 g</span></div>
+        <div><strong>11.5</strong><span>worst-case safety factor<br />after optimization</span></div>
+        <div><strong>158,715</strong><span>degrees of freedom,<br />4 load cases per iteration</span></div>
+        <div><strong>~35 s</strong><span>per iteration with<br />AMG-preconditioned CG</span></div>
+      </div>
+
+      <div class="tldr reveal">
+        <div><span>Problem</span><p>The printed arm parts were solid blocks. FEA showed peak stress around 3.7 MPa against a ~40 MPa yield, so they were over ten times stronger than needed, and every extra gram loaded the servos.</p></div>
+        <div><span>Solution</span><p>A SIMP topology optimizer with multi-load-case FEA, mesh reconstruction that preserves mating surfaces, independent verification, a 3D web UI, and a local-LLM assistant that writes the config for you.</p></div>
+        <div><span>Outcome</span><p>Print-ready, watertight STLs in the original coordinates. Upper arm −48% and forearm −42% in mass, each with a per-load-case report of displacement, stress and safety factor.</p></div>
+      </div>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>1</span>Context &amp; problem</div>
+        <div class="chapter-body">
+          <h3>"With only 35% of the material, where should it go?"</h3>
+          <p>I was building a servo-driven robot arm from PETG printed parts. The parts were designed for fit first, so their middles were solid rectangular sections. That is easy to model, but it's heavy, and in an arm every gram at the end of the chain costs torque at every joint before it.</p>
+          <p>Commercial generative-design tools exist (Fusion 360, nTop, Altair Inspire), but they're closed boxes. I wanted to <strong>understand every step, control the inputs, and run it on any part</strong>, so I wrote the whole pipeline myself in Python.</p>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>2</span>Design thinking</div>
+        <div class="chapter-body">
+          <h3>The computer only decides the middle. Humans own the mating surfaces.</h3>
+          <p>Servo pockets, shaft holes and screw bosses are locked. The algorithm only decides how material runs <em>between</em> them. The user answers four questions, and those answers are the whole config:</p>
+          <div class="personas four">
+            <article><b class="c-keep">Keep</b><p>What must stay: servo mating faces, shaft holes, bearing seats.</p><small>Shown blue in preview</small></article>
+            <article><b class="c-void">Void</b><p>What must stay empty: cable channels, screw-head clearance.</p><small>Shown orange</small></article>
+            <article><b class="c-sup">Supports</b><p>Where the part is held, and in which directions (a screw locks xyz, a sliding shaft only radial).</p><small>Shown green</small></article>
+            <article><b class="c-load">Loads</b><p>What pushes on it. Each entry is one scenario: arm horizontal, upright, side impact, servo stall.</p><small>Shown red</small></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>3</span>Key decisions</div>
+        <div class="chapter-body">
+          <h3>Decisions and trade-offs</h3>
+          <div class="decisions">
+            <article>
+              <span class="d-no">D1</span>
+              <h4>Voxel size from the nozzle, not the math</h4>
+              <p>A 1.5 mm voxel matches 3–4 perimeters of a 0.4 mm nozzle. Thinner ribs wouldn't print reliably anyway.</p>
+              <p class="why"><b>Why:</b> The output has to be printable, not just optimal. About 44k elements, roughly 35 s per iteration.</p>
+              <p class="trade"><b>Trade-off:</b> 1 mm voxels would add detail, but cost about 3.4× the elements and over 4× the time.</p>
+            </article>
+            <article>
+              <span class="d-no">D2</span>
+              <h4>Optimize for several load cases at once</h4>
+              <p>Arm horizontal ×3, upright ×3, 8 N side impact, and STS3215 stall torque (2.94 N·m). Each case's compliance is normalized by its initial value.</p>
+              <p class="why"><b>Why:</b> A single load case gives a part that is stiff in one direction and paper-thin in every other. Raw compliances differed by about 12×.</p>
+              <p class="trade"><b>Trade-off:</b> Load magnitudes are estimates. Weigh the printed parts and re-run if they're far off.</p>
+            </article>
+            <article>
+              <span class="d-no">D3</span>
+              <h4>Intersect with the original part</h4>
+              <p>After marching cubes and Taubin smoothing, the new surface is booleaned (manifold3d) with the original STL.</p>
+              <p class="why"><b>Why:</b> Outer faces, holes and mating surfaces keep their exact original dimensions. Only the interior is generated.</p>
+              <p class="trade"><b>Trade-off:</b> The input STL must be a closed, watertight solid.</p>
+            </article>
+            <article>
+              <span class="d-no">D4</span>
+              <h4>Verify independently, never trust the optimizer</h4>
+              <p>The output STL is re-voxelized and solved again as solid material under the same loads. The report shows original and optimized results side by side.</p>
+              <p class="why"><b>Why:</b> The optimizer works on blurred densities, but the printer prints a solid shape. The two aren't the same.</p>
+              <p class="trade"><b>Trade-off:</b> It uses the same mesh resolution, so it isn't a substitute for an independent CAE tool.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>4</span>Architecture</div>
+        <div class="chapter-body">
+          <h3>One straight pipeline with one loop.</h3>
+          <div class="pipe-flow">
+            <div><span>①</span><b>Voxelize</b><small>Ray-parity per column, vectorized: 0.7 s</small></div>
+            <div><span>②</span><b>Classify</b><small>keep / void / supports / loads from region DSL</small></div>
+            <div class="loop">
+              <p class="arch-title">③ Optimization loop · 20–60×</p>
+              <div class="loop-steps">
+                <div><b>FEA</b><small>8-node hex, sparse K, AMG + CG</small></div>
+                <div><b>Sensitivity</b><small>strain energy per element</small></div>
+                <div><b>Filter</b><small>density filter, r ≈ 2.5 voxels</small></div>
+                <div><b>OC update</b><small>bisection on λ, move ≤ 0.15</small></div>
+              </div>
+            </div>
+            <div><span>④</span><b>Reconstruct</b><small>Marching cubes → Taubin → ∩ original</small></div>
+            <div><span>⑤</span><b>Verify</b><small>Solid FEA, original vs optimized</small></div>
+            <div><span>⑥</span><b>Report</b><small>STL, compare, history, report.md/json</small></div>
+          </div>
+          <div class="front-ends">
+            <div><b>CLI</b><p><code>demo</code> · <code>preview</code> · <code>run</code> · <code>post</code> · <code>verify</code>, with checkpoint and <code>--resume</code> every 5 iterations</p></div>
+            <div><b>Web UI</b><p>Local server + three.js. Forms, live 3D region shapes, click-to-pick coordinates, streaming log</p></div>
+            <div><b>AI config</b><p>Local LLM (Ollama, qwen2.5). Detects holes, drafts the config, auto-validates and repairs it</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>5</span>Technical deep-dive</div>
+        <div class="chapter-body">
+          <h3>SIMP, explained the way the code runs it.</h3>
+          <p>Each voxel gets a density between 0 and 1. Stiffness scales as density³, so half-density material is a bad deal (0.5³ = 0.125 stiffness). That penalty pushes the solution toward solid-or-empty.</p>
+<pre class="code"><code><span class="c"># SIMP stiffness interpolation, p = 3</span>
+E(x) = E_min + x^p · (E0 − E_min)
+
+<span class="c"># objective: weighted, normalized compliance over load cases k</span>
+min  Σ_k  w_k · (f_kᵀ u_k) / c_k⁰    s.t.  K(x) u_k = f_k,   mean(x) = V_f
+
+<span class="c"># closed-form sensitivity, no extra solves</span>
+∂c/∂x_e = −p · x_e^(p−1) · (E0 − E_min) · u_eᵀ k0 u_e
+
+<span class="c"># optimality-criteria update (λ found by bisection)</span>
+x_new = clip( x · sqrt(−∂c/∂x / λ),  x − 0.15,  x + 0.15 )</code></pre>
+          <div class="gallery gallery-2">
+            <figure class="zoomable"><img src="assets/topoforge/p05-preview.jpg" alt="Region check plot showing keep, supports and load regions in three views" loading="lazy" /><figcaption><b>Region check (preview.png)</b> Green = supports, red = load region with arrows, blue = keep, grey = free to remove. Checking this takes seconds and catches about 90% of setup errors.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/topoforge/p05-history.jpg" alt="Convergence history: objective drops from 4.0 to about 0.5; grayscale fraction falls to about 0.31" loading="lazy" /><figcaption><b>Convergence (history.png)</b> The objective falls 90% in the first 10 iterations and converges after 39. Early stopping triggers when density change is under 0.01 or the objective changes less than 0.1% over 6 iterations.</figcaption></figure>
+          </div>
+          <div class="callout">
+            <b>The bug that mattered most.</b> When I resumed an old run in the new tool, the objective jumped from 0.39 to 2.6. A material change only explains about 11%, so the loads had to be different. The old script applied moments about the J3 axis, but the load region's centroid sat at x ≈ −15, which created a <em>phantom net force</em> of about 136 N. I rewrote the load distribution as a rigid-body rotation (solve <code>Jθ = M</code>, nodal force = θ × r, plus the (at − centroid) × F correction). Every run now prints the summed force and moment for each case and flags any mismatch with ✗. <strong>Lesson: whenever load code changes, sum the nodal forces back and check them.</strong>
+          </div>
+          <div class="impl">
+            <div><b>Fast assembly</b><p>A precomputed <code>perm</code> array maps each element's stiffness into the sparse matrix, so reassembly is a single <code>bincount</code>.</p></div>
+            <div><b>AMG needs rigid-body modes</b><p>Passing 6 rigid-body modes (3 translations + 3 rotations) to PyAMG smoothed aggregation turned slow convergence into about 3 s per load case.</p></div>
+            <div><b>Robust voxelization</b><p>Rays are offset by a tiny irrational fraction of a voxel, so they never hit triangle edges exactly. That avoids inside/outside flips.</p></div>
+            <div><b>Single printable body</b><p>Only material connected to the keep, support or load regions survives. After intersection, the largest component is kept.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>6</span>Interface</div>
+        <div class="chapter-body">
+          <h3>From JSON to a 3D workbench, then to a conversation.</h3>
+          <p>The first version needed hand-written JSON coordinates. I built a local web UI so people who don't want to write JSON can still use it, then added a local-LLM assistant for those who would rather just describe the part.</p>
+          <figure class="hero-figure zoomable" style="margin-top:8px">
+            <img src="assets/topoforge/ui-ai-holes.jpg" alt="TopoForge web UI with AI assistant panel listing detected holes, and 3D view labelling holes on the upper arm" loading="lazy" />
+            <figcaption><b>AI-assisted setup.</b> The program detects holes from the STL (axis, centre, diameter) and labels them in 3D. The user describes the part in plain language, e.g. "holes 2 and 3 are screwed to the base; 2 kg hangs from the right end". The local model drafts the config, which is then auto-validated: are all 6 DOF constrained, are there ≥ 3 load cases, do loads overlap supports? Errors go back to the model to fix. Part data never leaves the machine.</figcaption>
+          </figure>
+          <div class="gallery gallery-2">
+            <figure class="zoomable"><img src="assets/topoforge/ui-preview-check.jpg" alt="Preview panel showing voxel counts per region and load centroids" loading="lazy" /><figcaption><b>Preview validation</b> Voxel counts and centroids for every region. A region with 0 voxels means a wrong coordinate.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/topoforge/ui-optimized.jpg" alt="3D viewer showing the optimized upper arm with support and load regions" loading="lazy" /><figcaption><b>Result viewer</b> Switch between original, optimized and both. The report loads automatically when the run finishes.</figcaption></figure>
+          </div>
+<pre class="code"><code><span class="c"># the whole CLI</span>
+python topoforge.py demo                               <span class="c"># 2-min sanity run on a generated bracket</span>
+python topoforge.py preview configs/P05_upper_arm.json <span class="c"># seconds: check regions first</span>
+python topoforge.py run     configs/P05_upper_arm.json <span class="c"># voxelize → optimize → STL → verify → report</span>
+python topoforge.py post    configs/P05_upper_arm.json <span class="c"># re-threshold / re-smooth without re-solving</span>
+python topoforge.py verify  configs/P05_upper_arm.json any.stl
+python topoforge_ai.py parts/P07_forearm.stl "description" -o configs/P07.json</code></pre>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>7</span>Results</div>
+        <div class="chapter-body">
+          <h3>Upper arm P05: lighter, still very safe.</h3>
+          <div class="alert-table result-table">
+            <table>
+              <thead><tr><th>Load case</th><th>Displacement (mm)</th><th>Stress 99.5% (MPa)</th><th>Safety factor</th></tr></thead>
+              <tbody>
+                <tr><td>Arm horizontal ×3</td><td>0.56 → 0.80</td><td>1.9 → 2.2</td><td>17.8</td></tr>
+                <tr><td>Upright ×3</td><td>0.32 → 0.43</td><td>1.1 → 1.4</td><td>28.2</td></tr>
+                <tr><td>Side impact 8 N</td><td>0.07 → 0.10</td><td>0.4 → 0.5</td><td>75.7</td></tr>
+                <tr><td>J3 servo stall 2.94 N·m</td><td>0.85 → 1.12</td><td>2.9 → 3.5</td><td>11.5</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Stress uses the 99.5th percentile, because support corners are mathematical singularities. Safety factor = yield ÷ that value. Halving it for weak interlayer strength still leaves more than 5. The run converged in 39 iterations (24.8 min).</p>
+          </div>
+          <p class="sub-h">How to read the shape</p>
+          <ul class="learn">
+            <li><b>The back stays a closed box.</b> Servo stall twists the arm, and a closed section is far stiffer in torsion than an open one. The optimizer found this on its own.</li>
+            <li><b>Side walls open up into diagonal ribs.</b> The walls sit near the neutral axis in bending. The ribs are the shortest shear path into the clevis.</li>
+            <li><b>The clevis bridge is carved into an arch.</b> Most of the cross-beam carried no load.</li>
+          </ul>
+          <p class="sub-h">Same tool, other parts</p>
+          <div class="gallery">
+            <figure class="zoomable"><img src="assets/topoforge/p07-compare.jpg" alt="Forearm P07 before and after optimization" loading="lazy" /><figcaption><b>Forearm P07</b> 98 → 57 cm³ (125 → 73 g). Worst-case safety factor 8.4 under servo stall.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/topoforge/demo-compare.jpg" alt="Demo bracket before and after optimization" loading="lazy" /><figcaption><b>Demo bracket</b> 94 → 33 cm³ in 1.6 minutes. Bone-like shape. Hand-calc check: cantilever deflection 0.31 mm vs FEA 0.311 mm.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/topoforge/p09-compare.jpg" alt="Wrist flange P09 before and after optimization" loading="lazy" /><figcaption><b>Wrist flange P09</b> 22 → 21 cm³. Almost everything is a mating surface (18k of 22k voxels locked), so there's little to remove. That's an honest, expected result.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>8</span>Challenges</div>
+        <div class="chapter-body">
+          <h3>What broke, and how I fixed it.</h3>
+          <div class="challenges">
+            <div><b>Voxelization ran out of memory.</b><p><code>trimesh.contains</code> first needed rtree, then got killed for RAM. → I wrote a ray-parity voxelizer and vectorized it, taking it from tens of seconds to 0.7 s.</p></div>
+            <div><b>Phantom net force from moment loads.</b><p>Moments about the wrong point added about 136 N. → Rigid-body load distribution with an automatic force and moment self-check on every run.</p></div>
+            <div><b>Slow iterative solve.</b><p>160k DOF is too many for a direct solver's memory. → AMG-preconditioned CG with explicit rigid-body modes, about 3 s per load case.</p></div>
+            <div><b>Mating surfaces got eroded.</b><p>Smoothing shrank holes and faces. → Densities are extended outside the part, then the result is intersected with the original, so exact dimensions come back for any part.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>9</span>Reflection</div>
+        <div class="chapter-body">
+          <h3>What I learned, and the known limits</h3>
+          <ul class="learn">
+            <li><b>Validate the inputs, not just the outputs.</b> The most expensive bug was in how loads were applied, not in the solver.</li>
+            <li><b>Make the invisible visible.</b> The preview plot and the per-case force check turned a black box into something I could debug.</li>
+            <li><b>Tools are for other people too.</b> The CLI, the UI and the AI assistant serve three different users of the same engine.</li>
+          </ul>
+          <p class="next"><b>Known limits:</b> isotropic material assumption (printed layers are weaker), voxel-stepped boundaries (local stress near holes needs a tetrahedral FEA such as CalculiX), no overhang constraint yet, and about 31% grey elements before thresholding. <b>Next:</b> Heaviside projection, overhang-aware optimization, and independent CalculiX validation.</p>
+          <p class="next">Built on: Sigmund (2001) 99-line code, Andreassen et al. (2011) 88-line code, Liu &amp; Tovar (2014) 3D code, PyAMG, scikit-image, trimesh, manifold3d.</p>
+        </div>
+      </section>
+    </article>
+
+    <a class="next-project reveal" href="project-bionic-tail.html">
+      <span class="eyebrow"><i></i>Next project</span>
+      <span class="np-row"><b>04</b><span><strong>Bionic Tail</strong><small>Robotics &amp; mechatronics</small></span><em>→</em></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p>GeckoAI · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>
