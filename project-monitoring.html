@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Production Monitoring — GeckoAI Portfolio</title>
+  <meta name="description" content="Case study: a desktop production monitoring system — live status, forecasts, alerts, cost and manager-ready reports." />
+  <meta name="theme-color" content="#07110f" />
+  <link rel="icon" href="assets/app-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="index.html" aria-label="Portfolio home">
+      <img src="assets/app-logo.png" alt="" />
+      <span><strong>GeckoAI</strong><small>Engineering Portfolio</small></span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Projects</a>
+      <a href="project-vision.html">Vision</a>
+      <a href="project-monitoring.html" class="active" aria-current="page">Monitoring</a>
+      <a href="index.html#stack">Stack</a>
+    </nav>
+    <a class="btn btn-small" href="index.html#contact">Contact</a>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="crumb"><a href="index.html#work">← All projects</a><span>Case study 02 of 02 · <a class="crumb-link" href="#reference">Full feature reference ↓</a></span></div>
+
+    <article class="case case-light" id="monitoring">
+      <header class="case-head reveal">
+        <span class="case-no">02</span>
+        <div>
+          <p class="eyebrow"><i></i>Case study · Production intelligence</p>
+          <h2>Smart Production Monitoring</h2>
+          <p class="case-sub">Bringing scattered factory files together into one live view that answers "are we on track, what's wrong, and what should I do now?"</p>
+        </div>
+      </header>
+
+      <!-- Edit the "Role" and "Team" values to describe your exact contribution. -->
+      <dl class="facts reveal">
+        <div><dt>Role</dt><dd>Data pipeline, dashboard UX, alert &amp; report logic</dd></div>
+        <div><dt>Team</dt><dd>2-person team</dd></div>
+        <div><dt>Platform</dt><dd>Windows desktop (PySide6) + HTML reports</dd></div>
+        <div><dt>Users</dt><dd>Supervisors, IE, TE, planning, management</dd></div>
+      </dl>
+
+      <div class="tldr reveal">
+        <div><span>Problem</span><p>Work orders, schedules, route history, operator logs, test events and labour cost live in separate Excel/CSV files. Supervisors rebuild the "production story" by hand, usually too late.</p></div>
+        <div><span>Solution</span><p>A desktop app that ingests those files, normalizes them into one model, and shows status, forecasts, alerts, cost and recommendations in a single screen.</p></div>
+        <div><span>Outcome</span><p>Risk surfaces before end of shift: 17:00/20:00 output forecasts, idle and timeout alerts, and a three-action manager summary.</p></div>
+      </div>
+
+      <!-- 1. Context -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>1</span>Context &amp; problem</div>
+        <div class="chapter-body">
+          <h3>The data existed. The decision moment didn't.</h3>
+          <p>A production line generates a lot of records: every serial number passes through 15+ route stages, each with timestamps, an operator ID and test results. Yet the most common question, <em>"will we hit today's target?"</em>, was answered by walking the line.</p>
+          <p>The design question I set myself: <strong>what is the smallest set of information that lets a supervisor understand current status, emerging risk, and the next useful action?</strong></p>
+        </div>
+      </section>
+
+      <!-- 2. Design: annotated dashboard -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>2</span>Information architecture</div>
+        <div class="chapter-body">
+          <h3>One panel per question. Hover or tap a number.</h3>
+          <p>I grouped the dashboard by <em>management question</em>, not by data source. Rows read top-to-bottom from <b>state → performance → risk → context</b>.</p>
+          <div class="annotated">
+            <figure class="annotated-img zoomable">
+              <img src="demo-report2/dashboard.png" alt="Production monitoring dashboard with ten panels" loading="lazy" />
+              <button class="pin" style="--x:60%;--y:3%" data-pin="0">1</button>
+              <button class="pin" style="--x:3%;--y:13.5%" data-pin="1">2</button>
+              <button class="pin" style="--x:35.5%;--y:13.5%" data-pin="2">3</button>
+              <button class="pin" style="--x:65%;--y:13.5%" data-pin="3">4</button>
+              <button class="pin" style="--x:2.5%;--y:42.5%" data-pin="4">5</button>
+              <button class="pin" style="--x:31.5%;--y:42.5%" data-pin="5">6</button>
+              <button class="pin" style="--x:65%;--y:42.5%" data-pin="6">7</button>
+              <button class="pin" style="--x:2.5%;--y:71%" data-pin="7">8</button>
+              <button class="pin" style="--x:32.5%;--y:71%" data-pin="8">9</button>
+              <button class="pin" style="--x:65%;--y:71%" data-pin="9">10</button>
+            </figure>
+            <ol class="pin-list">
+              <li data-pin="0"><b>Line flow</b><span>Where is every unit on the route right now? Stage colours show status.</span></li>
+              <li data-pin="1"><b>Production</b><span>Will we hit target? Actual vs target, plus 17:00 and 20:00 forecasts.</span></li>
+              <li data-pin="2"><b>Operator</b><span>Is staffing right? Actual vs IE headcount, with live activity.</span></li>
+              <li data-pin="3"><b>Time</b><span>Which stage is slow? Min/avg/max vs IE standard time.</span></li>
+              <li data-pin="4"><b>Monitor</b><span>Where is WIP piling up? Per-station counts against thresholds.</span></li>
+              <li data-pin="5"><b>Recommendation</b><span>What should I do? Rule-based, prioritized next actions.</span></li>
+              <li data-pin="6"><b>Alert</b><span>What needs a response? Alert log with response tracking.</span></li>
+              <li data-pin="7"><b>Work order</b><span>Is the whole order at risk? Cumulative progress and delay.</span></li>
+              <li data-pin="8"><b>Cost</b><span>What is this costing? Labour cost now and at 17:00/20:00.</span></li>
+              <li data-pin="9"><b>Test</b><span>Is quality drifting? Pass/fail and event timeline.</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Decisions -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>3</span>Design thinking</div>
+        <div class="chapter-body">
+          <h3>Key decisions, and why I made them.</h3>
+          <div class="decisions">
+            <article>
+              <span class="d-no">D1</span>
+              <h4>Forecast, don't just report</h4>
+              <p>Every output number comes with an end-of-shift projection ("17:00 est. 139, 20:00 est. 185") and colour states such as <em>Est. OK</em> and <em>Unreachable ≤ 2h</em>.</p>
+              <p class="why"><b>Why:</b> "108 done" means nothing alone. A supervisor needs to know if it's <em>enough</em> while there's still time to act.</p>
+              <p class="trade"><b>Trade-off:</b> Linear projection is simple and explainable. I chose transparency over a black-box model.</p>
+            </article>
+            <article>
+              <span class="d-no">D2</span>
+              <h4>Configuration lives in Excel</h4>
+              <p>Stage definitions, IE standard times, labour rates, work-order decoding and alert contacts all come from settings workbooks.</p>
+              <p class="why"><b>Why:</b> IE and planning already maintain Excel. Hard-coding rules would make me the bottleneck for every change.</p>
+              <p class="trade"><b>Trade-off:</b> Needs strict validation on load, so bad cells are reported instead of crashing.</p>
+            </article>
+            <article>
+              <span class="d-no">D3</span>
+              <h4>Recommendations in plain language</h4>
+              <p>Rules turn signals into sentences: "Stage FINAL01 idle 352 min, prioritize operator dispatch." Each is coloured by severity.</p>
+              <p class="why"><b>Why:</b> Charts need interpretation. A sentence with a stage name and number can be acted on immediately.</p>
+              <p class="trade"><b>Trade-off:</b> Rule-based, not ML. Easy to audit and tune with IE.</p>
+            </article>
+            <article>
+              <span class="d-no">D4</span>
+              <h4>Push to where people already are</h4>
+              <p>Alerts and daily summaries go out via Discord, Gmail and Google Drive (for large reports), not only inside the app.</p>
+              <p class="why"><b>Why:</b> Managers aren't on the line. The information has to travel to them.</p>
+              <p class="trade"><b>Trade-off:</b> More integrations to maintain, so the delivery layer is isolated behind one interface.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Data architecture -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>4</span>Data architecture</div>
+        <div class="chapter-body">
+          <h3>Operational files → shared decision layer.</h3>
+          <div class="flow4">
+            <div><span>01 Ingest</span><b>Read every source</b><ul><li>Schedule workbooks</li><li>Settings workbook (IE, rates, stages)</li><li>Snapshot + history CSV</li><li>Serial / route records</li><li>Test-event files</li><li>Mail attachments</li></ul></div>
+            <div><span>02 Normalize</span><b>One data model</b><ul><li>Work order ↔ serial ↔ stage</li><li>Operator ↔ station ↔ time</li><li>Test result ↔ error code</li><li>Validation &amp; error reporting</li></ul></div>
+            <div><span>03 Analyze</span><b>Signals &amp; rules</b><ul><li>Progress &amp; 17:00/20:00 forecast</li><li>Bottleneck &amp; idle detection</li><li>Timeout vs IE tolerance</li><li>Labour cost per stage / piece</li><li>Recommendations</li></ul></div>
+            <div><span>04 Present</span><b>Right channel, right role</b><ul><li>PySide6 live dashboard</li><li>Daily &amp; all-time HTML reports</li><li>Discord alerts</li><li>Gmail + Drive delivery</li></ul></div>
+          </div>
+          <div class="alert-table">
+            <p class="sub-h">Alert rules (examples)</p>
+            <table>
+              <thead><tr><th>Alert</th><th>Trigger</th><th>Goes to</th></tr></thead>
+              <tbody>
+                <tr><td>Work order not started</td><td>Scheduled WO has no activity after start time</td><td>Supervisor</td></tr>
+                <tr><td>Operator idle</td><td>No record beyond allowed idle time</td><td>Supervisor → escalation</td></tr>
+                <tr><td>Station timeout</td><td>Operation time &gt; IE standard × tolerance</td><td>Supervisor, IE</td></tr>
+                <tr><td>Test failure</td><td>Fail event / repeated error code at station</td><td>TE, quality</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Every alert stores a response record (not responded / paused / resolved), so follow-up can be measured too.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Manager view -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>5</span>Designing for managers</div>
+        <div class="chapter-body">
+          <h3>Same data, rewritten for someone with 30 seconds.</h3>
+          <p>The full report is deep. Managers need the meaning, so I designed a compressed format: one daily snapshot, one all-time issue snapshot, three actions. <small>(Demo data.)</small></p>
+          <div class="mgr">
+            <div class="mgr-card"><span>Live status</span><b>IN PRODUCTION</b><p>Line open, 3 operators active.</p></div>
+            <div class="mgr-card warn"><span>Today output</span><b>0 / 60 pcs</b><p>Running, but nothing finished yet.</p></div>
+            <div class="mgr-card bad"><span>Main issue</span><b>FINAL_TEST</b><p>5 fails today, 10 all-time.</p></div>
+            <div class="mgr-card"><span>Cost signal</span><b>$3,951</b><p>vs $3,818 lower scenario.</p></div>
+          </div>
+          <ol class="actions">
+            <li><b>Ask why output is zero.</b> Material, station flow or release status?</li>
+            <li><b>Review FINAL_TEST.</b> Repeated fail units and time windows. Does TE need to step in?</li>
+            <li><b>Recheck manpower.</b> Compare staffing vs cost scenario before rebalancing.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. Challenges -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>6</span>Challenges</div>
+        <div class="chapter-body">
+          <h3>What broke, and how I fixed it.</h3>
+          <div class="challenges">
+            <div><b>Inconsistent source files.</b><p>Different column names and formats per line. → A mapping layer in the settings workbook plus validation that reports bad rows.</p></div>
+            <div><b>Too much on one screen.</b><p>Early versions showed every table. → Regrouped by question, used tabs inside panels, and put summary rows first.</p></div>
+            <div><b>Noisy alerts.</b><p>Breaks triggered idle alerts. → Shift and break schedules, tolerance settings and a paused state.</p></div>
+            <div><b>Reports too big to email.</b><p>→ Automatic Google Drive upload with a link when attachments exceed the limit.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Reflection -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>7</span>Reflection</div>
+        <div class="chapter-body">
+          <h3>What I learned</h3>
+          <ul class="learn">
+            <li><b>Information architecture comes before visuals.</b> Organizing by question did more for clarity than any styling.</li>
+            <li><b>Explainable beats clever.</b> Linear forecasts and readable rules earned trust faster than a model would have.</li>
+            <li><b>Delivery is part of the product.</b> An insight that stays inside the app doesn't reach the people who need it.</li>
+          </ul>
+          <p class="next"><b>Next:</b> move from file polling to a database or event stream, and add a web view for remote access.</p>
+          <div class="links">
+            <a href="#reference">Full feature reference ↓</a>
+            <a href="user_manual/Global%20Smart%20Production%20Monitoring%20System%20-%20User%20Manual.pdf" target="_blank" rel="noreferrer">User manual (PDF) ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+
+    <!-- ============ FULL FEATURE REFERENCE (merged from smart-production-monitoring.html) ============ -->
+    <section class="reference" id="reference">
+      <div class="section-head reveal">
+        <div><p class="eyebrow"><i></i>Product reference</p><h2>Everything the monitoring system covers.</h2></div>
+        <p>The complete module list, alert logic, department value, reporting scope, automation setup and user manual, for reviewers who want the full detail.</p>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>A</span>Product overview</h3>
+        <div class="ref-cards ref-4">
+          <article><b>Unified factory data view</b><p>Schedule workbooks, work-order files, snapshot and history CSVs, serial and route records, test-event files and settings workbooks in one desktop workflow.</p></article>
+          <article><b>Live &amp; historical analysis</b><p>See what is happening now and what happened over time at work-order, stage, operator, station and test-result level, all in one place.</p></article>
+          <article><b>Operational communication</b><p>Alerts, daily summaries and interactive messaging keep supervisors, IE, engineering and management aligned on the same work-order context.</p></article>
+          <article><b>Shareable outputs</b><p>Structured HTML reports for daily updates, all-time review and sharing with stakeholders outside the app.</p></article>
+        </div>
+        <ul class="ref-highlights">
+          <li><b>Realtime status:</b> running, off-duty, hold, idle and issue-stop conditions in one view</li>
+          <li><b>Work-order risk:</b> planned vs actual production, route progress and delay risk</li>
+          <li><b>Workforce + cost:</b> standard vs actual manpower, projected labour cost, cost per output</li>
+          <li><b>Error visibility:</b> station-level error codes, timing patterns and operator correlations</li>
+        </ul>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>B</span>Platform capabilities</h3>
+        <div class="ref-cards ref-4">
+          <article><small>01</small><b>Dashboard &amp; work-order view</b><p>Browse dates, filter work orders, and review status, update time, WIP, target, actual output, route context and work-order details.</p></article>
+          <article><small>02</small><b>Station &amp; DUT traceability</b><p>Station records, per-SN history, DUT movement and time-based station activity for traceability and repeated-failure review.</p></article>
+          <article><small>03</small><b>Capacity &amp; workforce</b><p>Actual vs standard workforce, operator status, projected hourly output and capacity risk throughout the day.</p></article>
+          <article><small>04</small><b>Cost &amp; utilisation</b><p>Workforce cost, cost per station, cost per piece and utilisation trends for IE, manufacturing and management.</p></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>C</span>Detailed modules</h3>
+        <div class="ref-cards ref-4 modules">
+          <article><b>Dashboard</b><ul><li>Date selection and work-order filtering</li><li>Status, update, settings, day/total report switching</li><li>WIP pcs, last activity, output, station, route flow</li></ul></article>
+          <article><b>Output &amp; capacity</b><ul><li>Actual vs target output</li><li>Projected hourly output and end-of-day estimate</li><li>Schedule-achievement and overtime risk</li></ul></article>
+          <article><b>Workforce</b><ul><li>Actual vs standard workforce</li><li>Operator states: in production, idle, away</li><li>Operator timing, history, flexible manpower</li></ul></article>
+          <article><b>Operation time</b><ul><li>Station min / avg / max operation time</li><li>Standard time and tolerance warning logic</li><li>Time and hourly output distribution by station</li></ul></article>
+          <article><b>Alert</b><ul><li>Scheduled work order not started</li><li>Operator idle beyond allowed time</li><li>Station timeout and test failure</li><li>Supervisor notification and response history</li></ul></article>
+          <article><b>Error &amp; trace</b><ul><li>Per-SN route history and station records</li><li>Daily error codes and abnormal time periods</li><li>Error ↔ operator, station, fail-count correlation</li></ul></article>
+          <article><b>Cost</b><ul><li>Projected cost now, 17:00, 20:00 and at target</li><li>Cost per station and per trial</li><li>Cost range and hourly cost-per-DUT trend</li></ul></article>
+          <article><b>Utilisation &amp; suggestion</b><ul><li>Operator and machine utilisation</li><li>Station balancing and idle-time evaluation</li><li>Suggestions for training, maintenance, layout</li></ul></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>D</span>Alerts &amp; intelligence</h3>
+        <div class="ref-cards ref-3">
+          <article><b>Automatic alert system</b><p>Alerts when scheduled work orders haven't started, operators stay idle too long, stations exceed standard time, or tests fail.</p><ul><li>Multi-level supervisor notification and Discord follow-up</li><li>Response records for follow-up and analysis</li></ul></article>
+          <article><b>Risk assessment</b><p>Status lights, projected output, hourly capacity comparison and work-order history estimate delay risk and overtime need.</p><ul><li>Actual vs target vs expected capacity</li><li>Visual signals for frontline judgement</li></ul></article>
+          <article><b>Production insights</b><p>Combines people, machine, material, planning, process and environment data to guide assignment, maintenance and abnormal handling.</p><ul><li>Operator suitability and training evaluation</li><li>Maintenance and high-defect material warnings</li></ul></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>E</span>Value by department</h3>
+        <div class="ref-cards ref-5">
+          <article><b>Manufacturing</b><p>Capacity vs schedule, work-order achievement, idle operators, DUT buildup and frontline response to risk alerts.</p></article>
+          <article><b>Industrial engineering</b><p>Real production time, station balance, operator allocation and workforce variance to improve standards and line balancing.</p></article>
+          <article><b>Engineering &amp; TE</b><p>Machine-level abnormal history, error-code patterns, longest test time, re-test tendencies and maintenance reminders.</p></article>
+          <article><b>Planning &amp; management</b><p>Planned vs actual activity, delay risk, labour cost estimates and visual summary data for decisions.</p></article>
+          <article><b>Test &amp; quality</b><p>Failure patterns, test timing, station error codes and work-order history for problem isolation.</p></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>F</span>Reporting scope</h3>
+        <p class="ref-text">Daily and long-range views for work-order details, daily production, monitor tables, alerts, test history, operation time, operator records, cost, utilisation and suggestion-style evaluation.</p>
+        <ul class="tags"><li>Dashboard</li><li>Daily report</li><li>All-time report</li><li>Work order details</li><li>Station monitor table</li><li>Alert records</li><li>Error code records</li><li>Operator analysis</li><li>Workforce cost</li><li>Utilisation</li><li>HTML report delivery</li></ul>
+        <div class="ref-two" style="margin-top:22px">
+          <div class="ref-cards ref-2 compact">
+            <article><b>Work order details</b><p>Number, model, part, production stage, line status, route stages, context.</p></article>
+            <article><b>Daily production</b><p>Production table, target comparison, hourly capacity, output history.</p></article>
+            <article><b>Monitor records</b><p>Monitor table, stage graph gallery, station overview, WIP, operator records.</p></article>
+            <article><b>Alert records</b><p>Alert logs, response records, delay-risk views, risk indicators.</p></article>
+            <article><b>Test &amp; error records</b><p>Error-code logs, pie charts, event timelines, operator correlations.</p></article>
+            <article><b>Time, operator, cost, utilisation</b><p>Operation-time tables, labour cost, per-station cost, cost per piece.</p></article>
+          </div>
+          <div class="demo-table">
+            <p class="demo-label">Example monitoring data (demo)</p>
+            <div class="table-scroll">
+              <table>
+                <tbody>
+                  <tr><th>Work order</th><td>WM00HF1076372</td></tr>
+                  <tr><th>Current status</th><td>IN PRODUCTION</td></tr>
+                  <tr><th>Today output</th><td>0 / 60 pcs</td></tr>
+                  <tr><th>17:00 / 20:00 estimate</th><td>– / 60 pcs, capped at 364</td></tr>
+                  <tr><th>All-time schedule</th><td>0 / 480 now, 0 / 1500 all</td></tr>
+                  <tr><th>Current cost</th><td>Actual $3,951 vs Min $3,818</td></tr>
+                  <tr><th>Operator summary</th><td>3 observed, 3 active, 0 idle</td></tr>
+                  <tr><th>Issue focus</th><td>FINAL_TEST fail cluster, 5 today, 10 all-time</td></tr>
+                  <tr><th>Recommendation</th><td>Investigate no-output gap, check FINAL_TEST, rebalance manpower</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>G</span>Automation &amp; setup</h3>
+        <div class="ref-cards ref-4">
+          <article><b>Excel-driven configuration</b><p>Work-order decoding, labour rates, IE settings, stage definitions and communication mappings are controlled in Excel workbooks.</p></article>
+          <article><b>Mail &amp; file automation</b><p>Syncs production mail attachments, extracts line, model and work-order context, and feeds it back into monitoring.</p></article>
+          <article><b>Discord, Gmail &amp; Drive</b><p>Alert delivery, daily summaries, interactive messaging, Gmail report sending, and Google Drive fallback for large files.</p></article>
+          <article><b>Technical stack</b><p>Python and PySide6, Matplotlib for visualization, OpenPyXL for Excel, and structured HTML dashboards for reports.</p></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>H</span>User manual</h3>
+        <div class="manual">
+          <object data="user_manual/Global%20Smart%20Production%20Monitoring%20System%20-%20User%20Manual.pdf#view=FitH" type="application/pdf" aria-label="User manual PDF preview">
+            <p class="ref-text">Your browser can't preview the PDF here. Use the buttons to open it.</p>
+          </object>
+          <div class="manual-side">
+            <p class="demo-label">PDF manual</p>
+            <h4>Global Smart Production Monitoring System: User Manual</h4>
+            <p class="ref-text">Product overview, detailed functions, workflow guidance and operating reference. Shipped with the product.</p>
+            <div class="links">
+              <a href="user_manual/Global%20Smart%20Production%20Monitoring%20System%20-%20User%20Manual.pdf" target="_blank" rel="noreferrer">Open PDF ↗</a>
+              <a href="user_manual/Global%20Smart%20Production%20Monitoring%20System%20-%20User%20Manual.pdf" download>Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="next-project reveal" href="project-vision.html">
+      <span class="eyebrow"><i></i>Previous project</span>
+      <span class="np-row"><b>01</b><span><strong>GeckoAI Vision</strong><small>Industrial computer vision · YOLO · golden comparison</small></span><em>→</em></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p>GeckoAI · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>

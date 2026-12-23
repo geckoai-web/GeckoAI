@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeckoAI Vision — GeckoAI Portfolio</title>
+  <meta name="description" content="Case study: an industrial computer-vision inspection platform — labeling, YOLO training, golden comparison, OCR and reporting." />
+  <meta name="theme-color" content="#07110f" />
+  <link rel="icon" href="assets/app-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <a class="brand" href="index.html" aria-label="Portfolio home">
+      <img src="assets/app-logo.png" alt="" />
+      <span><strong>GeckoAI</strong><small>Engineering Portfolio</small></span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html#about">About</a>
+      <a href="index.html#work">Projects</a>
+      <a href="project-vision.html" class="active" aria-current="page">Vision</a>
+      <a href="project-monitoring.html">Monitoring</a>
+      <a href="index.html#stack">Stack</a>
+    </nav>
+    <a class="btn btn-small" href="index.html#contact">Contact</a>
+  </header>
+
+  <main id="main" class="project-page">
+    <div class="crumb"><a href="index.html#work">← All projects</a><span>Case study 01 of 02 · <a class="crumb-link" href="#reference">Full feature reference ↓</a></span></div>
+
+    <article class="case" id="vision">
+      <header class="case-head reveal">
+        <span class="case-no">01</span>
+        <div>
+          <p class="eyebrow"><i></i>Case study · Industrial computer vision</p>
+          <h2>GeckoAI Vision</h2>
+          <p class="case-sub">Taking computer vision from "a model that detects boxes" to an inspection tool a QA team can run every day.</p>
+        </div>
+      </header>
+
+      <!-- Edit the "Role" and "Team" values to describe your exact contribution. -->
+      <dl class="facts reveal">
+        <div><dt>Role</dt><dd>Product design, Python development, model training</dd></div>
+        <div><dt>Team</dt><dd>2-person team</dd></div>
+        <div><dt>Platform</dt><dd>Windows desktop GUI + CLI executable</dd></div>
+        <div><dt>Domain</dt><dd>PCBA, packaging, coffee bean grading</dd></div>
+      </dl>
+
+      <figure class="hero-figure reveal zoomable">
+        <img src="assets/detect-ui.png" alt="Detection workspace with bounding boxes, class list and confidence scores" loading="lazy" />
+        <figcaption>Detect workspace: overlays, class summary, confidence and image navigation on one review surface.</figcaption>
+      </figure>
+
+      <div class="tldr reveal">
+        <div><span>Problem</span><p>Inspection AI usually stops at inference. Teams still juggle separate labeling tools, training scripts, Excel and screenshots to get a pass/fail decision they can defend.</p></div>
+        <div><span>Solution</span><p>One platform that runs label → train → detect → compare → report, with a GUI for people and a CLI with exit codes for machines.</p></div>
+        <div><span>Outcome</span><p>Traceable results: every decision carries visual evidence, an OCR ID and a reason, and exports as CSV, XLSX, HTML, PDF or JSON.</p></div>
+      </div>
+
+      <!-- 1. Context -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>1</span>Context &amp; problem</div>
+        <div class="chapter-body">
+          <h3>The model was the easy part. Everything around it was the problem.</h3>
+          <p>On a PCBA line, a panel of 28 small boards is photographed and checked for missing or shifted components. A typical first attempt looks like this: someone labels images in one tool, trains in a notebook, runs a script, then copies results into Excel. When a board fails, nobody can quickly answer <em>which piece, why, and compared to what</em>.</p>
+          <p>I reframed the goal from "detect components" to <strong>"produce a decision that QA can review and a manager can trust."</strong> That changed the scope: dataset tooling, a golden reference, piece-level localization, OCR traceability and reporting all became first-class features.</p>
+        </div>
+      </section>
+
+      <!-- 2. Users -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>2</span>Users &amp; needs</div>
+        <div class="chapter-body">
+          <h3>Three roles, one source of truth.</h3>
+          <div class="personas">
+            <article><b>Line operator</b><p>Needs to load images or trigger a camera, see PASS/FAIL immediately, and get on with the shift.</p><small>→ Big, clear states. Minimal settings.</small></article>
+            <article><b>QA / vision engineer</b><p>Needs to fix labels, retrain, tune thresholds, and inspect <em>why</em> something failed.</p><small>→ Overlays, confidence, class lists, golden diff.</small></article>
+            <article><b>Manager</b><p>Never opens the tool. Needs the pass rate, where the failures cluster, and what to do next.</p><small>→ Dashboard reports, heatmaps, PDF.</small></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Design decisions -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>3</span>Design thinking</div>
+        <div class="chapter-body">
+          <h3>Key decisions, and why I made them.</h3>
+          <div class="decisions">
+            <article>
+              <span class="d-no">D1</span>
+              <h4>One continuous workflow, not five utilities</h4>
+              <p>Label, Train and Detect are modes of one app that share the image list, class definitions and project paths. Switching modes never asks you to set things up again.</p>
+              <p class="why"><b>Why:</b> Most user errors came from mismatched class lists and paths between separate tools.</p>
+              <p class="trade"><b>Trade-off:</b> A larger app to maintain, so each mode was kept as a separate module behind a shared project model.</p>
+            </article>
+            <article>
+              <span class="d-no">D2</span>
+              <h4>Keep human review visible</h4>
+              <p>Results never collapse into a hidden boolean. Overlays, per-class counts, confidence values and before/after evidence stay on screen and in the report.</p>
+              <p class="why"><b>Why:</b> QA has to defend each FAIL. A result nobody can inspect is a result nobody will trust.</p>
+              <p class="trade"><b>Trade-off:</b> A denser UI, so information is layered: verdict first, detail on demand.</p>
+            </article>
+            <article>
+              <span class="d-no">D3</span>
+              <h4>Golden comparison on top of detection</h4>
+              <p>A model says <em>what</em> is there. A golden template says <em>what should be</em> there. Comparing the two (IoU per component, per piece) turns detection into inspection.</p>
+              <p class="why"><b>Why:</b> A missing part produces no detection at all. You can only catch it by comparing against a reference.</p>
+              <p class="trade"><b>Trade-off:</b> Needs good alignment, which led to the background-cut and template-cut steps (see 5).</p>
+            </article>
+            <article>
+              <span class="d-no">D4</span>
+              <h4>GUI for people, CLI for machines</h4>
+              <p>The same detection core runs in a GUI and in <code>GeckoAI-CLI.exe</code>, which has watch mode, JSON summaries and a configurable fail exit code.</p>
+              <p class="why"><b>Why:</b> Factories want to plug inspection into MES or schedulers, not click a button 500 times.</p>
+              <p class="trade"><b>Trade-off:</b> Forced a strict split between UI and core logic. That split was worth it on its own.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Architecture -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>4</span>Architecture</div>
+        <div class="chapter-body">
+          <h3>A shared core with two front-ends.</h3>
+          <div class="arch" role="img" aria-label="Architecture: input sources feed a core with dataset, training, inference and rule engines; GUI and CLI sit on top; exporters produce reports.">
+            <div class="arch-col">
+              <p class="arch-title">Inputs</p>
+              <div class="node">Image folders</div><div class="node">Video → frames</div><div class="node">USB camera capture</div><div class="node">YOLO datasets</div><div class="node">Golden packages</div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-col arch-core">
+              <p class="arch-title">Core (Python)</p>
+              <div class="arch-front"><div class="node node-accent">Desktop GUI</div><div class="node node-accent">CLI · watch mode</div></div>
+              <div class="arch-grid">
+                <div class="node"><b>Dataset</b><small>boxes · OBB · tracks · keyframes</small></div>
+                <div class="node"><b>Training</b><small>YOLO / YOLO-OBB · CPU/GPU</small></div>
+                <div class="node"><b>Inference</b><small>batch · camera · video</small></div>
+                <div class="node"><b>Preprocess</b><small>background cut · piece cut</small></div>
+                <div class="node"><b>Golden compare</b><small>IoU per component</small></div>
+                <div class="node"><b>OCR + rules</b><small>ID / sub-ID · pass/fail reason</small></div>
+              </div>
+            </div>
+            <div class="arch-arrow">→</div>
+            <div class="arch-col">
+              <p class="arch-title">Outputs</p>
+              <div class="node">YOLO labels</div><div class="node">Rendered evidence</div><div class="node">CSV / XLSX</div><div class="node">HTML dashboard / PDF</div><div class="node">JSON + exit code</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Technical deep-dive -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>5</span>Technical deep-dive</div>
+        <div class="chapter-body">
+          <h3>Golden comparison pipeline: from a phone photo to a piece-level heatmap.</h3>
+          <p>Real input is messy: the panel sits on paper at an angle, under uneven lighting. Each step below exists because the step after it failed without it.</p>
+          <ol class="pipeline">
+            <li class="zoomable"><img src="demo-reports/demobeforecut.jpeg" alt="Raw photo of a PCB panel on a desk" loading="lazy" /><b>① Raw capture</b><span>Background, skew and glare. Running comparison directly here gave unstable IoU.</span></li>
+            <li class="zoomable"><img src="assets/background-cut-board.png" alt="PCB panel after background removal and perspective correction" loading="lazy" /><b>② Background cut</b><span>Find the board region, correct perspective and crop, so every image shares one coordinate frame.</span></li>
+            <li class="zoomable pipe-small"><img src="assets/template-cut-piece.png" alt="Single cut piece used as golden template" loading="lazy" /><b>③ Template / piece cut</b><span>Split the panel into pieces (p001…p089) and match each one to its golden template.</span></li>
+            <li class="zoomable"><img src="demo-reports/html_screenshot.png" alt="HTML report with piece-level pass/fail heatmap" loading="lazy" /><b>④ Piece heatmap report</b><span>Per-piece PASS/FAIL, IoU, and recurring fail positions written into the dashboard.</span></li>
+          </ol>
+          <div class="callout">
+            <b>Reading the demo report:</b> 89 pieces were processed in 23 s (IoU threshold 0.50, 426 components across 6 classes). The useful part isn't the pass rate. It's that the report points to <em>recurring fail positions</em> and suggests checking feeder/supply stability first. Raw detections become a next action.
+          </div>
+
+          <div class="code-split">
+            <div>
+              <h4>Automation interface</h4>
+              <p>The CLI wraps the same core so a line PC or MES can call it. A non-zero exit code on FAIL lets any script stop the line or raise an alert without parsing output.</p>
+              <ul class="ticks">
+                <li>Watch mode for incoming folders</li>
+                <li>JSON summary for downstream systems</li>
+                <li>Configurable <code>--fail-exit-code</code></li>
+              </ul>
+            </div>
+<pre class="code"><code><span class="c"># golden-comparison run, called from a scheduler</span>
+GeckoAI-CLI.exe detect ^
+  --model      best.pt ^
+  --source     C:\inspection\incoming ^
+  --output     C:\inspection\results ^
+  --golden-dir C:\inspection\golden ^
+  --save-json  summary.json ^
+  --fail-exit-code 10
+
+<span class="c"># exit 0 → all PASS   exit 10 → at least one FAIL</span></code></pre>
+          </div>
+
+          <div class="hw">
+            <figure class="zoomable"><img src="demo-reports/camera_platform.jpg" alt="Camera inspection platform with aluminum rail and industrial camera" loading="lazy" /></figure>
+            <div>
+              <h4>Hardware study: camera platform</h4>
+              <p>I built a small PCB capture rig from an aluminum profile rail, an adjustable camera mount, an industrial USB camera and a fixture plate, to learn how the physical setup changes the software.</p>
+              <ul class="ticks">
+                <li><b>Fixed height &amp; angle:</b> removes most perspective correction and stabilizes IoU.</li>
+                <li><b>Fixture plate:</b> repeatable placement, so piece indexing stays consistent.</li>
+                <li><b>Operator-triggered capture:</b> detect-by-frame in Detect mode, with no file handling.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Interface -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>6</span>Interface</div>
+        <div class="chapter-body">
+          <h3>Screens built around the work, not the algorithm.</h3>
+          <div class="gallery">
+            <figure class="zoomable"><img src="assets/label-ui.png" alt="Label workspace" loading="lazy" /><figcaption><b>Label</b> Class tools, box/OBB editing, model-assisted auto-labeling, undo/redo, plus video timeline, tracks and keyframe interpolation.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/train-ui.png" alt="Training setup" loading="lazy" /><figcaption><b>Train</b> A guided flow covering weights, epochs, image size and device. The format (YOLO vs OBB) is chosen automatically from the dataset.</figcaption></figure>
+            <figure class="zoomable"><img src="assets/detect-ui.png" alt="Detect workspace" loading="lazy" /><figcaption><b>Detect</b> Inputs from camera, folder or video. Verdict first, overlays and class detail second.</figcaption></figure>
+          </div>
+          <p class="sub-h">One result, four audiences: export formats</p>
+          <div class="gallery gallery-4">
+            <figure class="zoomable"><img src="assets/report-preview-csv.png" alt="CSV export preview" loading="lazy" /><figcaption><b>CSV</b> for scripts &amp; MES</figcaption></figure>
+            <figure class="zoomable"><img src="assets/report-preview-xlsx.png" alt="XLSX export preview" loading="lazy" /><figcaption><b>XLSX</b> for QA engineers</figcaption></figure>
+            <figure class="zoomable"><img src="assets/report-preview-html.png" alt="HTML dashboard preview" loading="lazy" /><figcaption><b>HTML</b> interactive dashboard</figcaption></figure>
+            <figure class="zoomable"><img src="assets/report-preview-pdf.png" alt="PDF report preview" loading="lazy" /><figcaption><b>PDF</b> for managers &amp; audits</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Challenges -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>7</span>Challenges</div>
+        <div class="chapter-body">
+          <h3>What broke, and how I fixed it.</h3>
+          <div class="challenges">
+            <div><b>Missing parts are invisible to a detector.</b><p>No component means no box, so no error. → Added golden comparison: every expected component must be matched above the IoU threshold.</p></div>
+            <div><b>Unstable IoU on handheld photos.</b><p>Skew and background shifted coordinates. → Background cut + perspective correction + piece cut give one shared frame.</p></div>
+            <div><b>Labeling video is slow.</b><p>Frame-by-frame boxes don't scale. → Track IDs, keyframe interpolation and Occluded/Outside states.</p></div>
+            <div><b>GPU isn't guaranteed on factory PCs.</b><p>→ CPU/GPU selection at training and runtime. The packaged build runs on both.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Reflection -->
+      <section class="chapter reveal">
+        <div class="chapter-label"><span>8</span>Reflection</div>
+        <div class="chapter-body">
+          <h3>What I learned</h3>
+          <ul class="learn">
+            <li><b>Inspection is a data product.</b> The report mattered as much as the model, because it's the part other people actually see.</li>
+            <li><b>Physical setup is a software feature.</b> A fixed camera rig removed more errors than any model tweak.</li>
+            <li><b>Separate core from UI early.</b> Adding the CLI was cheap only because detection logic didn't live in the GUI.</li>
+          </ul>
+          <p class="next"><b>Next:</b> anomaly detection for unseen defect types, and pushing results straight into an MES database instead of files.</p>
+          <div class="links">
+            <a href="#reference">Full feature reference ↓</a>
+            <a href="demo-reports/detect_results_20260315_003625_dashboard.html" target="_blank" rel="noreferrer">Live HTML report ↗</a>
+            <a href="demo-reports/manager-review-demo.pdf" target="_blank" rel="noreferrer">PDF report demo ↗</a>
+          </div>
+        </div>
+      </section>
+    </article>
+
+
+    <!-- ============ FULL FEATURE REFERENCE (merged from computer-vision.html) ============ -->
+    <section class="reference" id="reference">
+      <div class="section-head reveal">
+        <div><p class="eyebrow"><i></i>Product reference</p><h2>Everything GeckoAI Vision can do.</h2></div>
+        <p>The complete feature set, use cases, deliverables and demo files, for reviewers who want the full detail behind the case study.</p>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>A</span>Platform capabilities</h3>
+        <div class="ref-cards ref-4">
+          <article><small>01</small><b>Label workspace</b><p>Annotate with standard boxes or rotated OBB, manage classes, edit faster with undo/redo, and speed up work with model-assisted labeling.</p></article>
+          <article><small>02</small><b>Detect workspace</b><p>Batch detection, golden comparison, background-cut inspection, fail-reason analysis and visual evidence export for every image.</p></article>
+          <article><small>03</small><b>Training workflow</b><p>Train YOLO or YOLO-OBB models with CPU/GPU runtime selection, progress tracking and packaged deployment support.</p></article>
+          <article><small>04</small><b>Automation-ready CLI</b><p>Integrate with MES, schedulers or factory scripts using watch mode, JSON summaries and exit-code control.</p></article>
+        </div>
+        <ul class="ref-highlights">
+          <li><b>All-in-one:</b> labeling, training, detection, OCR and reporting in one consistent workflow</li>
+          <li><b>Desktop + CLI:</b> for on-site operators and production-side automation pipelines</li>
+          <li><b>Golden inspection:</b> template comparison, background cutting and piece-level defect localization</li>
+          <li><b>Management reports:</b> outputs that QA teams, engineers and managers can review immediately</li>
+        </ul>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>B</span>Video workflow</h3>
+        <div class="ref-cards ref-4">
+          <article><small>01</small><b>Load from video</b><p>Extracts a video into frame images, opens them directly in Label mode, and shows frame progress with the total video duration.</p></article>
+          <article><small>02</small><b>Timeline &amp; frame navigation</b><p>A timeline bar below the canvas shows time and frame progress. Drag to jump to any extracted frame.</p></article>
+          <article><small>03</small><b>Track &amp; keyframe tools</b><p>Start Track, Track ID reassignment, keyframe interpolation, plus Occluded and Outside states for tracked objects.</p></article>
+          <article><small>04</small><b>Video &amp; camera detect inputs</b><p>Detect can start from Camera, Image Folder or Video File, including camera detect-by-frame and operator-triggered capture.</p></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>C</span>Workflow</h3>
+        <ol class="ref-steps">
+          <li><b>Import images &amp; datasets</b><p>Plain image folders, YOLO datasets, golden packages and camera-captured sources.</p></li>
+          <li><b>Label &amp; define standards</b><p>Create classes, refine OBB annotations, and export golden packages as a repeatable inspection baseline.</p></li>
+          <li><b>Train &amp; deploy models</b><p>Automatically matches YOLO or YOLO-OBB to the dataset format, on CPU or GPU.</p></li>
+          <li><b>Inspect, compare &amp; report</b><p>Golden comparison, OCR traceability and dashboard reporting for clear review and follow-up.</p></li>
+        </ol>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>D</span>Use cases</h3>
+        <div class="ref-cards ref-3">
+          <article><b>Coffee bag packaging inspection</b><p>Verify packaging completeness, label placement, seal areas and valve presence against expected standards.</p><ul><li>Golden comparison for layout consistency</li><li>Pass/fail reasons flow directly into reports</li></ul></article>
+          <article><b>Coffee bean grading</b><p>Count broken beans, black beans, insect damage and foreign material to build structured quality datasets.</p><ul><li>Model detection with class-level statistics</li><li>Useful for QA and procurement review</li></ul></article>
+          <article><b>PCBA defect inspection</b><p>Combine background cutting, piece inspection, golden comparison and OCR to localize missing or shifted components.</p><ul><li>Board-level and piece-level analysis</li><li>Writes ID and sub-ID into traceability reports</li></ul></article>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>E</span>Deliverables &amp; extensibility</h3>
+        <div class="ref-two">
+          <div>
+            <p class="ref-text">Model output becomes a reviewable, shareable inspection result that operators, QA teams and managers can all read.</p>
+            <ul class="tags"><li>YOLO labels</li><li>Golden package</li><li>Rendered evidence</li><li>CSV</li><li>XLSX</li><li>HTML dashboard</li><li>PDF report</li><li>JSON summary</li></ul>
+          </div>
+          <div>
+            <p class="ref-text">Report layouts, export fields, inspection rules, workflow steps and UI functions are kept separate, so the project is easy to adapt and extend.</p>
+            <ul class="tags"><li>Custom report layouts</li><li>New export fields</li><li>Inspection logic</li><li>Workflow features</li></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-block reveal">
+        <h3 class="ref-title"><span>F</span>Report demos</h3>
+        <p class="ref-text">The examples use fictional records and simulated values, but keep the real export structure.</p>
+        <div class="ref-two">
+          <div class="demo-table">
+            <p class="demo-label">CSV / XLSX · Inspection table export</p>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>image_name</th><th>result</th><th>fail_reason</th><th>ocr_id</th><th>confidence</th><th>inspection_time</th></tr></thead>
+                <tbody>
+                  <tr><td>IMG_001</td><td class="ok">PASS</td><td>None</td><td>PACK-240316-001</td><td>0.992</td><td>2026/3/16 08:30</td></tr>
+                  <tr><td>IMG_002</td><td class="ng">FAIL</td><td>Label Shift</td><td>PACK-240316-002</td><td>0.947</td><td>2026/3/16 08:31</td></tr>
+                  <tr><td>IMG_003</td><td class="ok">PASS</td><td>None</td><td>PACK-240316-003</td><td>0.988</td><td>2026/3/16 08:31</td></tr>
+                  <tr><td>IMG_004</td><td class="ng">FAIL</td><td>OCR Mismatch</td><td>PACK-240316-004</td><td>0.913</td><td>2026/3/16 08:32</td></tr>
+                  <tr><td>IMG_005</td><td class="ok">PASS</td><td>None</td><td>PACK-240316-005</td><td>0.995</td><td>2026/3/16 08:33</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Fields, ordering, calculated columns and summary rows are configurable for different review workflows.</p>
+          </div>
+          <figure class="demo-shot zoomable">
+            <p class="demo-label">HTML · Dashboard snapshot</p>
+            <img src="demo-reports/html_screenshot.png" alt="Component detection HTML dashboard" loading="lazy" />
+            <figcaption>Based on a real report structure with presentation-safe sample content. A PDF version is also available.</figcaption>
+          </figure>
+        </div>
+        <p class="demo-label files-label">Demo files</p>
+        <ul class="files">
+          <li><a href="demo-reports/detect_results_20260315_003625_dashboard.html" target="_blank" rel="noreferrer"><b>HTML</b>Component detection dashboard (live)</a></li>
+          <li><a href="demo-reports/detect_results_20260315_003625_dashboard.pdf" target="_blank" rel="noreferrer"><b>PDF</b>Detection dashboard (PDF version)</a></li>
+          <li><a href="demo-reports/dashboard-demo.html" target="_blank" rel="noreferrer"><b>HTML</b>Dashboard demo</a></li>
+          <li><a href="demo-reports/manager-review-demo.pdf" target="_blank" rel="noreferrer"><b>PDF</b>Manager review report</a></li>
+          <li><a href="demo-reports/qa-summary-demo.xlsx" download><b>XLSX</b>QA summary workbook</a></li>
+          <li><a href="demo-reports/inspection-results-demo.csv" download><b>CSV</b>Inspection results export</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <a class="next-project reveal" href="project-monitoring.html">
+      <span class="eyebrow"><i></i>Next project</span>
+      <span class="np-row"><b>02</b><span><strong>Smart Production Monitoring</strong><small>Production intelligence · PySide6 · alerts &amp; reports</small></span><em>→</em></span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <p>GeckoAI · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <script src="portfolio.js"></script>
+</body>
+</html>

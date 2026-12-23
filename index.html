@@ -3,141 +3,180 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GeckoAI | Product Browser</title>
-  <meta
-    name="description"
-    content="Browse GeckoAI products and choose the product page you want to explore."
-  />
+  <title>GeckoAI — Industrial AI &amp; Software Engineering Portfolio</title>
+  <meta name="description" content="Engineering portfolio: two end-to-end industrial software projects — a computer-vision inspection platform and a production monitoring system — with design thinking, architecture, and technical detail." />
+  <meta name="theme-color" content="#07110f" />
+  <link rel="icon" href="assets/app-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Sora:wght@400;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portfolio.css" />
 </head>
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <a class="brand" href="index.html">
-        <span class="brand-mark">
-          <img src="assets/app-logo.png" alt="GeckoAI app logo" />
-        </span>
-        <span class="brand-text">
-          <strong>GeckoAI</strong>
-          <small>Product Browser</small>
-        </span>
-      </a>
-      <nav class="nav">
-        <a href="index.html">Products</a>
-        <a href="computer-vision.html">Computer Vision</a>
-        <a href="smart-production-monitoring.html">Global Smart Production Monitoring System</a>
-      </nav>
-      <div class="nav-dropdown" data-product-dropdown>
-        <button class="nav-cta nav-dropdown-toggle" type="button" aria-expanded="false" data-product-dropdown-toggle>
-          Open Product
-        </button>
-        <div class="nav-dropdown-menu" data-product-dropdown-menu>
-          <a href="computer-vision.html">Open Computer Vision Product</a>
-          <a href="smart-production-monitoring.html">Open Global Smart Production Monitoring System</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <img src="assets/app-logo.png" alt="" />
+      <span><strong>GeckoAI</strong><small>Engineering Portfolio</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="project-vision.html">Vision</a>
+      <a href="project-monitoring.html">Monitoring</a>
+      <a href="#process">Process</a>
+      <a href="#stack">Stack</a>
+    </nav>
+    <a class="btn btn-small" href="#contact">Contact</a>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><i></i>Industrial AI · Python · Product engineering</p>
+        <h1>I build factory software that people <em>actually use</em> on the line.</h1>
+        <p class="lead">
+          I design and develop end-to-end tools for manufacturing: from camera rigs and YOLO models
+          to desktop dashboards and reports a manager can read in thirty seconds.
+          This portfolio walks through two systems: <strong>how I framed the problem, the design
+          decisions I made, the architecture behind them, and what I learned.</strong>
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#work">Read the case studies ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/geckoai-web/GeckoAI" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+        <dl class="hero-meta">
+          <div><dt>Looking for</dt><dd>Software / AI / Automation engineer roles</dd></div>
+          <div><dt>Strongest at</dt><dd>Turning messy shop-floor data into clear tools</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="true">
+        <figure class="shot shot-a"><img src="assets/detect-ui.png" alt="" /><figcaption><b>01</b> Vision inspection</figcaption></figure>
+        <figure class="shot shot-b"><img src="demo-report2/dashboard.png" alt="" /><figcaption><b>02</b> Production monitoring</figcaption></figure>
+        <figure class="shot shot-c"><img src="demo-reports/camera_platform.jpg" alt="" /></figure>
+        <div class="badge">Hardware<br />→ Model<br />→ UI<br />→ Report</div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats reveal" aria-label="Portfolio at a glance">
+      <div><strong>2</strong><span>end-to-end systems,<br />research to release</span></div>
+      <div><strong>2</strong><span>interfaces per product:<br />desktop GUI + CLI/automation</span></div>
+      <div><strong>89 pcs / 23 s</strong><span>panel pieces inspected<br />in one demo run</span></div>
+      <div><strong>10</strong><span>dashboard panels, one<br />question per panel</span></div>
+      <div><strong>5</strong><span>export formats:<br />CSV · XLSX · HTML · PDF · JSON</span></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow"><i></i>About</p>
+          <h2>Engineering detail on one side, human decisions on the other. I work in between.</h2>
+        </div>
+        <div class="about-body reveal">
+          <p>Most factory problems aren't missing an algorithm. What's missing is the path from raw data to a decision someone can trust. So I start by mapping the real workflow: who touches the product, which files already exist, where exceptions happen, and what evidence is needed afterwards.</p>
+          <p>Only then do I pick the model, the data structure, the interface, and the report format. I like owning the whole chain, from fixture and lighting to the final PDF, because every weak link shows up on the line.</p>
+          <ul class="value-list">
+            <li><b>Full-stack ownership.</b> Camera setup, dataset, model training, desktop app, CLI, reporting.</li>
+            <li><b>Design for the real user.</b> Operators, QA engineers and managers need different views of the same truth.</li>
+            <li><b>Fit existing workflows.</b> Excel, CSV and email are constraints to design around, not obstacles.</li>
+          </ul>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main>
-      <section class="hero reveal hero-browser" id="hero">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="nowrap">GeckoAI</span> Products</p>
-          <h1 class="hero-title-browser">Explore <span class="nowrap">GeckoAI</span> products.</h1>
-          <p class="hero-lead">
-            Review the available products below and open the product page that matches your workflow.
-          </p>
-        </div>
-      </section>
-
-      <section class="section reveal" id="products">
-        <div class="product-grid">
-          <a class="product-card product-card-live product-card-link" href="computer-vision.html">
-            <div class="product-card-head">
-              <span class="product-number">01</span>
-              <span class="product-status">Available</span>
-            </div>
-            <h3>Computer Vision Product</h3>
-            <p class="product-strength">
-              Strength: Best for image-based production workflows such as labeling, visual inspection,
-              defect review, OCR traceability, and report-ready quality records across the line.
-            </p>
-            <p>
-              An industrial computer vision platform for AI labeling, YOLO training, detection, golden
-              comparison, OCR traceability, and inspection reporting.
-            </p>
-            <ul>
-              <li>Strong in AI labeling, dataset creation, and YOLO training preparation for visual workflows</li>
-              <li>Supports defect inspection, golden comparison, OCR traceability, and report-ready quality records</li>
-              <li>Best when product decisions depend on images, defects, text reading, and inspection evidence</li>
-            </ul>
-            <div class="product-actions">
-              <span class="button button-secondary product-select-button">Open Computer Vision Product</span>
-            </div>
-          </a>
-
-          <a class="product-card product-card-upcoming product-card-link" href="smart-production-monitoring.html">
-            <div class="product-card-head">
-              <span class="product-number">02</span>
-              <span class="product-status">Available</span>
-            </div>
-            <h3>Global Smart Production Monitoring System</h3>
-            <p class="product-strength">
-              Strength: Best for full product-line production workflow visibility, including work-order
-              tracking, station status, operator activity, alerts, cost follow-up, and management reporting.
-            </p>
-            <p>
-              A desktop manufacturing operations platform for live work-order visibility, station
-              activity tracking, workforce and cost analysis, alerting, historical analysis, and HTML-style production reports.
-            </p>
-            <ul>
-              <li>Strong in real-time work-order tracking, station monitoring, operator visibility, and route-history review</li>
-              <li>Supports alerts, abnormal-event follow-up, workforce and cost analysis, error-code review, and report delivery workflows</li>
-              <li>Best for production-line management, progress reporting, and operational decisions across the line</li>
-            </ul>
-            <div class="product-actions">
-              <span class="button button-secondary product-select-button">Open Monitoring Product</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <section class="section contact reveal" id="contact">
-        <div class="contact-panel">
+    <!-- ============ WORK OVERVIEW ============ -->
+    <section class="section" id="work">
+      <div class="section-head reveal">
+        <div><p class="eyebrow"><i></i>Selected work</p><h2>Two projects, each with its own in-depth case study.</h2></div>
+        <p>Each page has the case study (context → users → design decisions → architecture → deep-dive → interface → challenges → reflection), followed by the full feature reference, demo reports and documentation.</p>
+      </div>
+      <div class="work-cards">
+        <a class="work-card reveal" href="project-vision.html">
+          <img src="assets/detect-ui.png" alt="GeckoAI Vision detection workspace" loading="lazy" />
           <div>
-            <p class="eyebrow">Contact</p>
-            <h2>For product demos, deployment discussions, or partnership inquiries, please contact us.</h2>
-            <p class="contact-note">
-              We can help you choose the right GeckoAI product and discuss customized workflows for your production or inspection needs.
-            </p>
+            <span class="tag">Case study 01 · Computer vision</span>
+            <h3>GeckoAI Vision</h3>
+            <p>An inspection platform that covers labeling, YOLO training, golden-template comparison, OCR and report export in one workflow, with both a GUI and a CLI.</p>
+            <ul class="chips"><li>Python</li><li>YOLO / OBB</li><li>OpenCV</li><li>OCR</li><li>CLI</li></ul>
+            <p class="best"><b>Best for</b> image-based workflows: labeling, visual inspection, defect review, OCR traceability and report-ready quality records.</p>
+            <span class="card-cta">Read the case study →</span>
           </div>
-          <div class="contact-card">
-            <span class="contact-label">Product Contact</span>
-            <h3>Email GeckoAI Team</h3>
-            <p>Send product questions, demo requests, or collaboration inquiries directly to our mailbox.</p>
-            <a class="contact-email" href="mailto:geckoai.contact@gmail.com?subject=GeckoAI%20Product%20Inquiry">
-              geckoai.contact@gmail.com
-            </a>
-            <a class="button button-primary contact-button" href="mailto:geckoai.contact@gmail.com?subject=GeckoAI%20Product%20Inquiry&body=Hello%20GeckoAI%20team%2C%0A%0AI%20would%20like%20to%20learn%20more%20about%20your%20products.%0A">
-              Send Email
-            </a>
-            <p class="contact-help">Clicking the button opens your default email app with the recipient already filled in.</p>
+        </a>
+        <a class="work-card reveal" href="project-monitoring.html">
+          <img src="demo-report2/dashboard.png" alt="Smart Production Monitoring dashboard" loading="lazy" />
+          <div>
+            <span class="tag">Case study 02 · Data &amp; operations</span>
+            <h3>Smart Production Monitoring</h3>
+            <p>A PySide6 desktop system that merges schedules, route history, operator activity, tests and cost into one live view, with alerts and manager-ready reports.</p>
+            <ul class="chips"><li>PySide6</li><li>Matplotlib</li><li>OpenPyXL</li><li>Alerts</li><li>HTML reports</li></ul>
+            <p class="best"><b>Best for</b> line-wide visibility: work-order tracking, station status, operator activity, alerts, cost follow-up and management reporting.</p>
+            <span class="card-cta">Read the case study →</span>
           </div>
-        </div>
-      </section>
-    </main>
+        </a>
+      </div>
+    </section>
 
-    <footer class="footer">
-      <p>GeckoAI Product Website</p>
-      <p>Browse products, then enter the page you want</p>
-    </footer>
-  </div>
+    <!-- ============ PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="section-head reveal">
+        <div><p class="eyebrow"><i></i>How I work</p><h2>From ambiguity to shipped software.</h2></div>
+        <p>The same four-step loop drove both projects.</p>
+      </div>
+      <ol class="process reveal">
+        <li><span>01</span><h3>Observe</h3><p>Walk the line. Map users, decisions, source files, exceptions, and the evidence required afterwards.</p><small>Output: workflow map, data inventory</small></li>
+        <li><span>02</span><h3>Model</h3><p>Define how images, work orders, stations, classes and events relate, before drawing any screen.</p><small>Output: data model, IA by question</small></li>
+        <li><span>03</span><h3>Prototype</h3><p>Build the highest-value path end-to-end first, then test it with real data and real users.</p><small>Output: working vertical slice</small></li>
+        <li><span>04</span><h3>Harden</h3><p>Handle bad inputs, CPU-only machines, config changes, exports and automation hooks.</p><small>Output: packaged build, CLI, manual</small></li>
+      </ol>
+    </section>
 
-  <script src="app.js"></script>
+    <!-- ============ STACK ============ -->
+    <section class="section" id="stack">
+      <div class="section-head reveal">
+        <div><p class="eyebrow"><i></i>Technical skills</p><h2>Tools I've used in production work.</h2></div>
+        <p>Grouped by where they appear in the projects above.</p>
+      </div>
+      <div class="stack reveal">
+        <article><h3>Languages &amp; core</h3><ul class="chips"><li>Python</li><li>HTML / CSS</li><li>JavaScript</li><li>Git</li></ul><p>Modular apps, packaged Windows builds, CLI tools.</p></article>
+        <article><h3>AI &amp; vision</h3><ul class="chips"><li>YOLO</li><li>YOLO-OBB</li><li>OpenCV</li><li>OCR</li><li>Dataset tooling</li></ul><p>Labeling, training, golden comparison, IoU matching.</p></article>
+        <article><h3>Desktop &amp; UI</h3><ul class="chips"><li>PySide6 / Qt</li><li>Matplotlib</li><li>Dashboard design</li></ul><p>Dense operational UIs, annotation tools, information architecture.</p></article>
+        <article><h3>Data &amp; reporting</h3><ul class="chips"><li>OpenPyXL</li><li>CSV / Excel</li><li>HTML reports</li><li>PDF</li><li>JSON</li></ul><p>Ingest, normalize, analyze, export for each audience.</p></article>
+        <article><h3>Automation</h3><ul class="chips"><li>Discord bots</li><li>Gmail API</li><li>Google Drive</li><li>Exit codes / watch mode</li></ul><p>Alerts, report delivery, MES/scheduler integration.</p></article>
+        <article><h3>Hardware</h3><ul class="chips"><li>Industrial USB camera</li><li>Fixtures</li><li>Lighting</li></ul><p>Capture-rig design for repeatable inspection images.</p></article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <!-- Add your name, email, LinkedIn and resume link in the contact-links list below. -->
+    <section class="contact reveal" id="contact">
+      <p class="eyebrow"><i></i>Let's talk</p>
+      <h2>Looking for someone who can take a factory problem from camera to dashboard?</h2>
+      <p>I'm open to software, AI/vision and automation engineering roles. I'm happy to walk through the code, the trade-offs, or a live demo. Product demos and deployment discussions are welcome too.</p>
+      <div class="contact-links">
+        <a class="btn btn-dark" href="mailto:geckoai.contact@gmail.com">geckoai.contact@gmail.com ✉</a>
+        <a class="btn btn-outline" href="https://github.com/geckoai-web/GeckoAI" target="_blank" rel="noreferrer">GitHub repository ↗</a>
+        <a class="btn btn-outline" href="user_manual/Global%20Smart%20Production%20Monitoring%20System%20-%20User%20Manual.pdf" target="_blank" rel="noreferrer">Sample documentation ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>GeckoAI · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="" />
+    <p></p>
+  </dialog>
+
+  <script src="portfolio.js"></script>
 </body>
 </html>
