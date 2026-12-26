@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Bionic Tail — GeckoAI Portfolio</title>
+  <title>Bionic Tail — James Chang · Portfolio</title>
   <meta name="description" content="Case study: a bionic tail — mechanism, electronics and control." />
   <meta name="theme-color" content="#07110f" />
   <link rel="icon" href="assets/app-logo.png" />
@@ -18,7 +18,7 @@
   <header class="nav" id="top">
     <a class="brand" href="index.html" aria-label="Portfolio home">
       <img src="assets/app-logo.png" alt="" />
-      <span><strong>GeckoAI</strong><small>Engineering Portfolio</small></span>
+      <span><strong>James Chang</strong><small>Engineering Portfolio</small></span>
     </a>
     <nav aria-label="Pages">
       <a href="index.html#about">About</a>
@@ -31,8 +31,6 @@
 
   <main id="main" class="project-page">
     <div class="crumb"><a href="index.html#work">← All projects</a><span>Case study 04 of 04</span></div>
-    <!-- Remaining placeholder (class="ph"): real build photo.
-         Replace each <div class="ph"> with <img src="assets/bionic-tail/..."> when the images are ready. -->
     <article class="case case-light" id="bionic-tail">
       <header class="case-head reveal">
         <span class="case-no">04</span>
@@ -66,7 +64,7 @@
       <div class="tldr reveal">
         <div><span>Problem</span><p>Make a long, lifelike tail that bends in two places and in two directions, is light enough to wear, has no exposed cable sheaths, and prints on a 180 mm bed.</p></div>
         <div><span>Solution</span><p>Alternating pitch/yaw links driven by four tendon pairs from a forearm-worn servo housing. A custom ESP32-S3 + USB-C PD board serves a phone control page.</p></div>
-        <div><span>Outcome</span><p>Full CAD with collision-checked tendon routing, a working custom PCB (servo bus verified at 11.9 V), and firmware with 6 motion modes and tensioning tools. Physical tensioning and fit-testing are in progress.</p></div>
+        <div><span>Outcome</span><p>Full CAD with collision-checked tendon routing, a working custom PCB (servo bus verified at 11.9 V), and firmware with 6 motion modes and tensioning tools. The tail is printed and assembled on the v4 housing. Tendon tensioning and motion tuning are in progress.</p></div>
       </div>
 
       <section class="chapter reveal">
@@ -213,6 +211,10 @@
           </div>
 
           <figure class="hero-figure zoomable" style="margin-top:18px">
+            <img src="assets/bionic-tail/pcba-photo.jpg" alt="Assembled TailMini board from JLCPCB, still in its panel frame" loading="lazy" />
+            <figcaption><b>The assembled board.</b> TailMini as delivered by JLCPCB: SMT-assembled and still in its panel frame with breakaway rails. The two USB-C ports (J1 PD input, J3 flashing), RESET/BOOT buttons, both servo connectors and the ESP32-S3 module are all visible.</figcaption>
+          </figure>
+          <figure class="hero-figure zoomable" style="margin-top:18px">
             <img src="assets/bionic-tail/pcb-tray.jpg" alt="TailMini PCB in its printed tray under the servo seat" loading="lazy" />
             <figcaption><b>Board tray.</b> The tray bolts under the servo seat. Holes in the bottom give access to BOOT/RESET and the LEDs, plus an exit for the servo cable.</figcaption>
           </figure>
@@ -277,8 +279,8 @@
         <div class="chapter-label"><span>7</span>Status &amp; reflection</div>
         <div class="chapter-body">
           <h3>Where it stands, and what I learned</h3>
-          <div class="gallery gallery-2">
-            <div class="ph"><span>Photo placeholder</span><b>Assembled tail worn on the forearm</b></div>
+          <div class="gallery gallery-2" style="align-items:start">
+            <figure class="hero-figure zoomable" style="margin:0"><img src="assets/bionic-tail/build-photo.jpg" alt="The printed 16-link tail assembled on the v4 drive housing" loading="lazy" /><figcaption><b>The real build.</b> 16 printed links on the v4 drive housing, with the tip winders visible through the lid. Tendon ends are not trimmed yet.</figcaption></figure>
             <figure class="hero-figure video-figure" style="margin:0"><video src="assets/bionic-tail/sim-overview.mp4" poster="assets/bionic-tail/sim-overview-poster.jpg" autoplay muted loop playsinline aria-label="Overview simulation of drive box and tail"></video><figcaption>System motion overview (simulation)</figcaption></figure>
           </div>
           <p class="next"><b>Measured so far:</b> servo bus 11.9 V. Firmware is 984,505 bytes (29% of flash). Design values: ±22.5° per joint, about 1.2 mm worst-case tendon slack. Weight, achieved range and battery life haven't been measured yet.</p>
@@ -299,7 +301,7 @@
   </main>
 
   <footer class="footer">
-    <p>GeckoAI · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
+    <p>© 2026 James Chang · Engineering portfolio · Demo data on this site is fictional or anonymized.</p>
     <a href="#top">Back to top ↑</a>
   </footer>
 
