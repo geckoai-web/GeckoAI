@@ -534,3 +534,28 @@ main > section, main > article, .crumb, .next-project, .footer, .nav { width: mi
 .phone-shots figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #15181c; }
 .phone-shots img { display: block; width: 100%; height: auto; }
 .phone-shots figcaption { padding: 8px 10px; font-size: 0.76rem; color: #c9d1cc; line-height: 1.4; }
+
+/* ---------- Print / PDF ---------- */
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .nav, .skip-link, #lightbox, .hero-actions, .card-cta, .crumb, .next-project, .project-page ~ .footer { display: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .chapter-label { position: static !important; }
+  figure, .tldr > div, .kpis, .decisions article, .challenges > div, .impl > div, .personas article,
+  .stack article, .work-card, tr, .callout, .pipe-flow > div, .learn li, .ticks li, .phone-shots, .ph { break-inside: avoid; }
+  .chapter-body > h3, .sub-h, .case-head { break-after: avoid; }
+  .manual object { display: none !important; }
+  .zoomable:hover img { transform: none !important; }
+  /* compact layout for fewer pages */
+  .reference { display: none !important; }
+  .section { padding: 56px 0 16px; }
+  .hero { padding: 40px 0 28px; }
+  .case { margin-top: 24px; padding: 40px 44px 24px; }
+  .chapter { grid-template-columns: 140px 1fr; gap: 24px; padding: 32px 0 4px; margin-top: 28px; }
+  .facts { margin-top: 24px; }
+  .contact { margin-top: 56px; padding: 44px 48px; }
+  .hero-figure img, .hero-figure video { display: block; width: 100%; height: auto; max-height: 430px; object-fit: contain; object-position: center; }
+  .gallery img { aspect-ratio: 16 / 9; }
+  .gallery .hero-figure img { aspect-ratio: auto; }
+  .chapter-body > p, .chapter-body > h3 { margin-bottom: 10px; }
+}
