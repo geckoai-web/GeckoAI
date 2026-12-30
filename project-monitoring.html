@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="portfolio.css" />
+  <script>try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,7 +33,7 @@
   <main id="main" class="project-page">
     <div class="crumb"><a href="index.html#work">← All projects</a><span>Case study 02 of 04 · <a class="crumb-link" href="#reference">Full feature reference ↓</a></span></div>
 
-    <article class="case case-light" id="monitoring">
+    <article class="case" id="monitoring">
       <header class="case-head reveal">
         <span class="case-no">02</span>
         <div>
@@ -368,6 +369,9 @@
     <p></p>
   </dialog>
 
+  <script src="i18n-zh.js"></script>
+  <script src="i18n.js"></script>
+  <script src="theme.js"></script>
   <script src="portfolio.js"></script>
 </body>
 </html>
