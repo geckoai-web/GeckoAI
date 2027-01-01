@@ -24,6 +24,7 @@
   const apply = (lang) => {
     const zh = lang === "zh";
     const dict = window.I18N_ZH || {};
+    window.__glossary?.clear();
     document.documentElement.lang = zh ? "zh-Hant" : "en";
     if (zh) {
       collect().forEach((el) => {
@@ -38,6 +39,7 @@
       saved.html.clear();
       document.title = saved.title;
     }
+    window.__glossary?.add(zh ? "zh" : "en");
     btn.textContent = zh ? "EN" : "中文";
     btn.setAttribute("aria-label", zh ? "Switch to English" : "切換為繁體中文");
     btn.title = btn.getAttribute("aria-label");

@@ -118,7 +118,7 @@ window.I18N_ZH = {
 "Windows desktop GUI + CLI executable": "Windows 桌面 GUI + CLI 執行檔",
 "Domain": "應用領域",
 "PCBA, packaging, coffee bean grading": "PCBA、包裝、咖啡豆分級",
-"Detect workspace: overlays, class summary, confidence and image navigation on one review surface.": "Detect 工作區：疊圖標示、類別統計、信心值與影像切換集中在同一個檢視畫面。",
+"One platform, two production lines: PCBA components annotated in the Label workspace, and coffee-bag packaging checked in the Detect workspace with YOLO boxes, class summary and confidence.": "一個平台，兩條產線：在 Label 工作區中標註的 PCBA 元件，以及在 Detect 工作區中檢測的咖啡袋包裝，附 YOLO 偵測框、類別統計與信心值。",
 "Problem": "問題",
 "Inspection AI usually stops at inference. Teams still juggle separate labeling tools, training scripts, Excel and screenshots to get a pass/fail decision they can defend.": "檢測 AI 通常只做到推論為止。團隊仍得在標註工具、訓練腳本、Excel 和截圖之間來回切換，才能得到一個站得住腳的合格/不合格判定。",
 "Solution": "解決方案",
